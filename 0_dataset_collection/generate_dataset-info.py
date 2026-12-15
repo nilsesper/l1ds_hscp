@@ -1,8 +1,11 @@
 
 from l1ds_hscp_tools import console
 from l1ds_hscp_tools import path
+from l1ds_hscp_tools import file
 from l1ds_hscp_tools import cms_dbs
 import json
+
+#######################################################
 
 # DATASET_QUERY = "/L1Scouting/Run2024A-v1/L1SCOUT"
 DATASET_QUERY = "/L1Scouting*/Run20*/L1SCOUT"
@@ -124,6 +127,5 @@ dataset_info_filename = DATASET_INFO_FILE_NAME.format(identifier_string)
 
 ## store file
 console.out(f"writing data set info file as {dataset_info_filename}")
-with open(dataset_info_filename, 'w') as file:
-    file.write(dataset_info_json)
+file.write(filepath=dataset_info_filename, data=dataset_info_json)
 
