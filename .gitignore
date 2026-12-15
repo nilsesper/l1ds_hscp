@@ -1,0 +1,7 @@
+
+# ignore nohup output
+nohup.out
+
+# ignore pycache folders
+**/__pycache__
+
