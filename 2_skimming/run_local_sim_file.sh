@@ -70,8 +70,8 @@ cd "${EXECUTABLE_DIR}"
 ################################################
 ###### run the program for the given file
 printf "${YELLOW}Run the executable on the input file${CLEAR}\n"
-EXECUTABLE_COMMAND="ModFinalSelection_SlowNoFilter.py ${INPUT_FILE} ${OUTPUT_FILE}"
-python3 ${EXECUTABLE_COMMAND}
+EXECUTABLE_ARGUMENTS="ModFinalSelection_SlowNoFilter.py ${INPUT_FILE} ${OUTPUT_FILE}"
+python3 ${EXECUTABLE_ARGUMENTS}
 
 ################################################
 ###### go back to the initial working directory, to not break anything

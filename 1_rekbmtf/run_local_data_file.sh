@@ -73,8 +73,8 @@ cd "${EXECUTABLE_DIR}"
 ################################################
 ###### run the program for the given file
 printf "${YELLOW}Run the executable on the input file${CLEAR}\n"
-EXECUTABLE_COMMAND="kbmtFlatTableProducerSlow_cfg.py inputFiles=file:${INPUT_FILE} outputFile=file:${OUTPUT_FILE}"
-cmsRun ${EXECUTABLE_COMMAND}
+EXECUTABLE_ARGUMENTS="kbmtFlatTableProducerSlow_cfg.py inputFiles=file:${INPUT_FILE} outputFile=file:${OUTPUT_FILE}"
+cmsRun ${EXECUTABLE_ARGUMENTS}
 
 ################################################
 ###### go back to the initial working directory, to not break anything
