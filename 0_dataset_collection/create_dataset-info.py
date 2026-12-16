@@ -6,7 +6,6 @@ from l1ds_hscp_tools import arguments
 from l1ds_hscp_tools import cms_dbs
 
 import json
-import argparse
 
 #######################################################
 
