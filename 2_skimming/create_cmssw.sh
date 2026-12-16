@@ -58,7 +58,7 @@ cd "${CMSSW_VERSION}/src/"
 cmsenv
 git cms-init
 printf "${YELLOW}Use proper additional git repository, using git clone with the following arguments: ${GIT_CLONE_ARGS}${CLEAR}\n"
-git clone "${GIT_CLONE_ARGS}"
+git clone ${GIT_CLONE_ARGS}
 
 ################################################
 ###### compile CMSSW once
