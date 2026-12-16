@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -e
 # Kill the tmux session with the given name.
 
 # # Usage: [script-name].sh SESSION_NAME

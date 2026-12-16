@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -e
 # Join tumx session with given name, if not existing create it.
 
 # # Usage: [script-name].sh SESSION_NAME

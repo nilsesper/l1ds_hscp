@@ -5,5 +5,3 @@ nohup.out
 # ignore pycache folders
 **/__pycache__
 
-# ignore data files
-DATA/

@@ -2,16 +2,29 @@
 from l1ds_hscp_tools import console
 from l1ds_hscp_tools import path
 from l1ds_hscp_tools import file
+from l1ds_hscp_tools import arguments
 from l1ds_hscp_tools import cms_dbs
+
 import json
+import argparse
 
 #######################################################
 
-# DATASET_QUERY = "/L1Scouting/Run2024A-v1/L1SCOUT"
-DATASET_QUERY = "/L1Scouting*/Run20*/L1SCOUT"
+parser = arguments.Parser(add_defaults=True)
+parser.add(long="dataset", type="str", required=True, default="/L1Scouting*/Run20*/L1SCOUT", help="dataset name (potentially including wildcards) that should be queried", )
+args = parser.parse()
+
+verbose = args.verbosity
+dataset_query = args.dataset
+# example dataset_query values:
+#   "/L1Scouting/Run2024A-v1/L1SCOUT"
+#   "/L1Scouting*/Run20*/L1SCOUT
+
+#######################################################
 
 DATASET_INFO_FILE_NAME = "dataset-info_{}.json"
 dataset_info = {}
+# structure of dataset_info:
 # {
 #     n_runs: 0
 #     n_files: 0
@@ -29,15 +42,15 @@ dataset_info = {}
 #     }
 # }
 
-console.out(f"starting query for dataset wildcard = {DATASET_QUERY}")
+console.out(f"starting query for dataset wildcard = {dataset_query}")
 console.out("")
 
-if len(DATASET_QUERY) == 0:
+if len(dataset_query) == 0:
     console.error("invalid dataset query")
 
-dataset_objs = cms_dbs.api.listDatasets(dataset=DATASET_QUERY)
+dataset_objs = cms_dbs.api.listDatasets(dataset=dataset_query)
 if not dataset_objs:
-    console.error(f"no dataset found for query {DATASET_QUERY}")
+    console.error(f"no dataset found for query {dataset_query}")
 
 n_datasets = len(dataset_objs)
 
@@ -53,7 +66,8 @@ for i_dataset, dataset_obj in enumerate(dataset_objs):
     n_blocks = summary["num_block"]
     n_files = summary["num_file"]
     n_lumis = summary["num_lumi"]
-    console.out(f"dataset summary = {summary}")
+    if verbose >= 1:
+        console.out(f"dataset summary = {summary}")
 
     _n_blocks = len(cms_dbs.api.listBlocks(dataset=dataset_name))
 
@@ -108,7 +122,8 @@ for i_dataset, dataset_obj in enumerate(dataset_objs):
         console.out(f"[red]n_lumis = {n_lumis} from dataset file summary does not match n_lumis = {_n_lumis} from all found files[/red]")
 
     ### print summary
-    console.out(f"query result: n_events = {_n_events}, n_blocks = {_n_blocks}, n_runs = {_n_runs}, n_files = {_n_files}, n_lumis = {_n_lumis}")
+    if verbose >= 1:
+        console.out(f"query result: n_events = {_n_events}, n_blocks = {_n_blocks}, n_runs = {_n_runs}, n_files = {_n_files}, n_lumis = {_n_lumis}")
     console.out("")
 
 ### prepare json string
@@ -116,16 +131,16 @@ console.out("creating json string")
 dataset_info_json = json.dumps(dataset_info, indent=4)
 
 ### prepare output file name
-identifier_string = DATASET_QUERY
+identifier_string = dataset_query
 # remove leading slash
 if identifier_string[0] == "/" and len(identifier_string) > 1:
     identifier_string = identifier_string[1:]
 # make string safe
-identifier_string = path.make_safe(identifier_string)
+identifier_string = path.make_safe_name(identifier_string)
 # merge identifier string with filename template
 dataset_info_filename = DATASET_INFO_FILE_NAME.format(identifier_string)
 
 ## store file
-console.out(f"writing data set info file as {dataset_info_filename}")
-file.write(filepath=dataset_info_filename, data=dataset_info_json)
+console.out(f"writing dataset info file as {dataset_info_filename}")
+file.write(filepath=dataset_info_filename, data=dataset_info_json, verbose=verbose)
 
