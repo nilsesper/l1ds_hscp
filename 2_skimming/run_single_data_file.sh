@@ -14,14 +14,26 @@ YELLOW="\033[0;33m"
 WHITE="\033[1;37m"
 
 ### CMSSW folder subdir name
-CMSSW_SUBDIR_NAME="SKIMMING"
+CMSSW_SUBDIR_NAME="ANALYSIS"
 ### CMSSW version to be used
 CMSSW_VERSION="CMSSW_15_0_10"
-### additional git repository: git clone arguments
-GIT_CLONE_ARGS="-b hscp https://github.com/FrancescoLR02/L1ScoutingAnalysis_HSCP.git L1ScoutingAnalysisRDataFrame"
 
 ################################################
-printf "${YELLOW}Start preparing the SKIMMING CMSSW environment${CLEAR}\n"
+printf "${YELLOW}Run SKIMMING step on local file${CLEAR}\n"
+
+################################################
+###### command line argument handling
+### define and check argument syntax of this script
+N_ARGUMENTS=2
+ARGUMENT_DESCRIPTION="<INPUT_FILE> <OUTPUT_FILE>"
+if [ "$#" -ne $N_ARGUMENTS ]; then
+    printf "${YELLOW}Usage: $0 ${ARGUMENT_DESCRIPTION}${CLEAR}\n" >&2
+    printf "${RED}Error: expected ${N_ARGUMENTS} arguments, got $#${CLEAR}\n" >&2
+    exit 1
+fi
+### extract argument information
+INPUT_FILE="$1"
+OUTPUT_FILE="$2"
 
 ################################################
 ###### locate initial working directory, from which this script was called
@@ -44,26 +56,22 @@ SCRIPT_DIR="`pwd`";
 printf "${YELLOW}    This script is located at ${SCRIPT_DIR}${CLEAR}\n"
 
 ################################################
-###### go to CMSSW/ folder, and create subdir
-printf "${YELLOW}Creating subdirectory ${CMSSW_SUBDIR_NAME} in CMSSW/ folder${CLEAR}\n"
-cd "${SCRIPT_DIR}/../CMSSW"
-mkdir "${CMSSW_SUBDIR_NAME}"
-cd "${CMSSW_SUBDIR_NAME}"
-
-################################################
-###### prepare CMSSW instance and clone the additional repository
-printf "${YELLOW}Preparing CMSSW instance of version ${CMSSW_VERSION}${CLEAR}\n"
-cmsrel "${CMSSW_VERSION}"
+###### go to proper execution folder
+### CMSSW instance subdir
+printf "${YELLOW}Go to subdirectory ${CMSSW_SUBDIR_NAME}/ in CMSSW/ folder${CLEAR}\n"
+cd "${SCRIPT_DIR}/../CMSSW/"
+cd "${CMSSW_SUBDIR_NAME}/"
 cd "${CMSSW_VERSION}/src/"
-cmsenv
-git cms-init
-printf "${YELLOW}Use proper additional git repository, using git clone with the following arguments: ${GIT_CLONE_ARGS}${CLEAR}\n"
-git clone ${GIT_CLONE_ARGS}
+### executable subdir
+printf "${YELLOW}Go to subdirectory of executable${CLEAR}\n"
+EXECUTABLE_DIR="L1ScoutingAnalysisRDataFrame/NtupleAnalyzer/scripts"
+cd "${EXECUTABLE_DIR}"
 
 ################################################
-###### compile CMSSW once
-printf "${YELLOW}Compile the CMSSW instance once${CLEAR}\n"
-scram b -j 8
+###### run the program for the given file
+printf "${YELLOW}Run the executable on the input file${CLEAR}\n"
+EXECUTABLE_COMMAND="ModFinalSelection_SlowData.py ${INPUT_FILE} ${OUTPUT_FILE}"
+python3 ${EXECUTABLE_COMMAND}
 
 ################################################
 ###### go back to the initial working directory, to not break anything

@@ -46,7 +46,7 @@ printf "${YELLOW}    This script is located at ${SCRIPT_DIR}${CLEAR}\n"
 
 ################################################
 ###### go to CMSSW/ folder, and create subdir
-printf "${YELLOW}Creating subdirectory ${CMSSW_SUBDIR_NAME} in CMSSW/ folder${CLEAR}\n"
+printf "${YELLOW}Creating subdirectory ${CMSSW_SUBDIR_NAME}/ in CMSSW/ folder${CLEAR}\n"
 cd "${SCRIPT_DIR}/../CMSSW"
 mkdir "${CMSSW_SUBDIR_NAME}"
 cd "${CMSSW_SUBDIR_NAME}/"

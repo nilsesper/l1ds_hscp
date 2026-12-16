@@ -18,7 +18,7 @@ verbose = args.verbosity
 dataset_query = args.dataset
 # example dataset_query values:
 #   "/L1Scouting/Run2024A-v1/L1SCOUT"
-#   "/L1Scouting*/Run20*/L1SCOUT
+#   "/L1Scouting*/Run20*/L1SCOUT"
 
 #######################################################
 
