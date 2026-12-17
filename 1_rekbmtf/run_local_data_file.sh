@@ -33,7 +33,10 @@ if [ "$#" -ne $N_ARGUMENTS ]; then
 fi
 ### extract argument information
 INPUT_FILE="$(realpath -e -- "$1")"
-OUTPUT_FILE="$(realpath -e -- "$1")"
+OUTPUT_FILE="$(realpath -m -- "$2")"
+### print file paths
+printf "${YELLOW}    Input file:  ${INPUT_FILE}${CLEAR}\n"
+printf "${YELLOW}    Output file: ${OUTPUT_FILE}${CLEAR}\n"
 
 ################################################
 ###### locate initial working directory, from which this script was called
