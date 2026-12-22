@@ -17,5 +17,5 @@ info2 "This is info2"
 # cat test.txt
 
 ################################################
-
+info "Done"
 footer

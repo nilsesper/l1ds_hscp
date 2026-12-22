@@ -4,6 +4,7 @@ source "$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")/../l1ds_hscp_tools/ba
 enable_error_trap
 SCRIPT_DIR="$(script_dir)"
 WORKING_DIR="$(pwd)"
+header "$(relative_script_path)"
 
 ################################################
 ###### some hardcoded definitions
@@ -49,6 +50,4 @@ scram b -j 8
 ###### go back to the initial working directory, to not break anything
 cd "${WORKING_DIR}"
 info "Done"
-
-
-
+footer
