@@ -1,9 +1,11 @@
 
-from L1DS_HSCP.l1ds_hscp_tools.python import console
-from L1DS_HSCP.l1ds_hscp_tools.python import path
-from L1DS_HSCP.l1ds_hscp_tools.python import file
-from L1DS_HSCP.l1ds_hscp_tools.python import arguments
-from L1DS_HSCP.l1ds_hscp_tools.python import cms_dbs
+from lib.python import console
+from lib.python import path
+from lib.python import file
+from lib.python import arguments
+from lib.python import cms_dbs
+_relative_script_path = path.find_relative_script_path(scriptfile=__file__)
+console.header(relative_script_path=_relative_script_path)
 
 import json
 
@@ -143,3 +145,6 @@ dataset_info_filename = DATASET_INFO_FILE_NAME.format(identifier_string)
 console.out(f"writing dataset info file as {dataset_info_filename}")
 file.write(filepath=dataset_info_filename, data=dataset_info_json, verbose=verbose)
 
+#######################################################
+
+console.footer()
