@@ -9,3 +9,10 @@ script_dir() {
     dirname -- "$(realpath -- "${BASH_SOURCE[1]}")"
 }
 
+### path of the script that calls this function, relative to {REPO_BASEDIR}/L1DS_HSCP/
+relative_script_path() {
+    local path
+    path="$(realpath -- "${BASH_SOURCE[1]}")"
+    printf '%s\n' "${path##*/L1DS_HSCP/}"
+}
+
