@@ -1,5 +1,5 @@
 
-from l1ds_hscp_tools import console
+from lib.python import console
 
 import os
 
@@ -13,8 +13,4 @@ def write(*, filepath, data, verbose=1):
         file.write(data)
     if verbose >= 1:
         console.out(f"done writing to file")
-
-### check if file exists already
-def exists(filepath):
-    return os.path.isfile(filepath)
 

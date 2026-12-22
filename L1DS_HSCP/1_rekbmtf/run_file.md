@@ -78,7 +78,6 @@ What actually happens:
 
 ## For SIMULATION file
 
-
 CMSSW directory: `cd CMSSW_15_0_10/src/`
 
 CMSSW subdirectory: `cd L1TriggerScouting/Utilities/python`
@@ -162,4 +161,5 @@ CMSSW config includes the following path:
     - Write output into compressed ROOT file
     - CMSSW class: `L1TriggerScouting/Utilities/plugins/OrbitNanoAODOutputModule.cc`
     - Store file in CMSSW specified `outputFile`
+
 

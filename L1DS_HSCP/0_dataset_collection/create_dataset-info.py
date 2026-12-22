@@ -1,9 +1,9 @@
 
-from l1ds_hscp_tools import console
-from l1ds_hscp_tools import path
-from l1ds_hscp_tools import file
-from l1ds_hscp_tools import arguments
-from l1ds_hscp_tools import cms_dbs
+from L1DS_HSCP.l1ds_hscp_tools.python import console
+from L1DS_HSCP.l1ds_hscp_tools.python import path
+from L1DS_HSCP.l1ds_hscp_tools.python import file
+from L1DS_HSCP.l1ds_hscp_tools.python import arguments
+from L1DS_HSCP.l1ds_hscp_tools.python import cms_dbs
 
 import json
 

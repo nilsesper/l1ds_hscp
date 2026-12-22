@@ -1,0 +1,5 @@
+
+BX_TO_NS = 25
+
+N_BX_PER_ORBIT = 3564
+

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-source "$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")/../l1ds_hscp_tools/bash/init.sh"
+source "$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")/../lib/bash/init.sh"
 enable_error_trap
 SCRIPT_DIR="$(script_dir)"
 WORKING_DIR="$(pwd)"

@@ -1,6 +1,6 @@
 
-from l1ds_hscp_tools import console
-from l1ds_hscp_tools import cms_dbs
+from L1DS_HSCP.l1ds_hscp_tools.python import console
+from L1DS_HSCP.l1ds_hscp_tools.python import cms_dbs
 
 #######################################################
 

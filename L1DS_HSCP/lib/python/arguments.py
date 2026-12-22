@@ -1,5 +1,5 @@
 
-from l1ds_hscp_tools import console
+from lib.python import console
 
 import argparse
 
