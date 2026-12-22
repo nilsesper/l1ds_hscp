@@ -1,8 +1,10 @@
 
 from lib.python import console
+from lib.python import constants
 
 import re
 import os
+import pathlib
 
 #######################################################
 
@@ -30,7 +32,16 @@ def exists_asdir(*, dirpath):
         console.error(f"path {dirpath} is no valid existing directory")
     return dirpath
 
+### absolute, expanded path
+def expanded(*, path):
+    return os.path.abspath(path)
+
 ### join path strings together
 def join(*, paths):
     return os.path.join(*paths)
+
+### find the script directory relative to the repo directory name defined at constants.CODE_BASE_DIR ("{REPO_BASEDIR}/L1DS_HSCP/")
+def find_relative_script_path(*, scriptfile):
+    relative_script_path = str(pathlib.Path(scriptfile).resolve()).rpartition(f'/{constants.CODE_BASE_DIR}/')[2]
+    return relative_script_path
 
