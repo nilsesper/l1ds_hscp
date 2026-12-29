@@ -1,6 +1,6 @@
 
-# L1DS_HSCP
-This is the base directory of the analysis framework codebase.
+# `L1DS_HSCP/`
+This is the base directory of the analysis code framework.
 
 - Each subdirectory contains the relevant scripts, and its own `README.md` file with instructions
 - The analysis steps are executed in the following order:
