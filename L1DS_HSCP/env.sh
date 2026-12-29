@@ -6,6 +6,9 @@ SCRIPT_DIR="$(script_dir)"
 WORKING_DIR="$(pwd)"
 header "$(relative_script_path)"
 
+### store absolute path of {REPO_BASEDIR}/L1DS_HSCP/, used by all scripts
+export BASE_DIR="${SCRIPT_DIR}"
+
 ################################################
 ###### go to repo dir L1DS_HSCP
 cd ${SCRIPT_DIR}

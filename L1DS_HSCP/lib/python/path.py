@@ -45,3 +45,7 @@ def find_relative_script_path(*, scriptfile):
     relative_script_path = str(pathlib.Path(scriptfile).resolve()).rpartition(f'/{constants.CODE_BASE_DIR}/')[2]
     return relative_script_path
 
+### absolute path of {REPO_BASEDIR}/L1DS_HSCP/, no matter which script calls it and from where
+def base_dir():
+    return str(pathlib.Path(__file__).resolve().parents[2])
+

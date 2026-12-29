@@ -16,3 +16,7 @@ relative_script_path() {
     printf '%s\n' "${path##*/L1DS_HSCP/}"
 }
 
+### absolute path of {REPO_BASEDIR}/L1DS_HSCP/, no matter which script calls it and from where
+base_dir() {
+    realpath -- "$(dirname -- "${BASH_SOURCE[0]}")/../.."
+}
