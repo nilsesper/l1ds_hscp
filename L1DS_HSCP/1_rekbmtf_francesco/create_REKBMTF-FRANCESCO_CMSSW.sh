@@ -9,7 +9,7 @@ header "$(relative_script_path)"
 ################################################
 ###### some hardcoded definitions
 ### CMSSW folder subdir name
-CMSSW_SUBDIR_NAME="REKBMTF"
+CMSSW_SUBDIR_NAME="REKBMTF-FRANCESCO"
 ### CMSSW version to be used
 CMSSW_VERSION="CMSSW_15_0_10"
 
@@ -19,7 +19,7 @@ info "Start preparing the ${CMSSW_SUBDIR_NAME} CMSSW environment"
 ################################################
 ###### go to CMSSW/ folder, and create subdir
 info "Creating subdirectory ${CMSSW_SUBDIR_NAME}/ in CMSSW/ folder"
-cd "${SCRIPT_DIR}/../CMSSW"
+cd "${SCRIPT_DIR}/../../CMSSW"
 mkdir "${CMSSW_SUBDIR_NAME}"
 cd "${CMSSW_SUBDIR_NAME}/"
 
@@ -31,8 +31,7 @@ cmsrel "${CMSSW_VERSION}"
 cd "${CMSSW_VERSION}/src/"
 cmsenv
 git cms-init
-info2 "Use proper CMSSW git checkout from Cecile / Francesco"
-# git cms-checkout-topic -u cecilecaillol:hscp_kbmtf # Cecile's original modified KBMTF algorithm, taking multi-BX inputs, with integer variables
+info2 "Use proper CMSSW git checkout from Francesco"
 git cms-checkout-topic -u FrancescoLR02:modKBMTF # Francesco's further modified KBMTF algorithm, taking multi-BX inputs, with floating point variables
 
 ################################################

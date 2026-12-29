@@ -9,7 +9,7 @@ header "$(relative_script_path)"
 ################################################
 ###### some hardcoded definitions
 ### CMSSW folder subdir name
-CMSSW_SUBDIR_NAME="REKBMTF"
+CMSSW_SUBDIR_NAME="REKBMTF-CECILE"
 
 ################################################
 info "Start removing the ${CMSSW_SUBDIR_NAME} CMSSW environment"
@@ -17,7 +17,7 @@ info "Start removing the ${CMSSW_SUBDIR_NAME} CMSSW environment"
 ################################################
 ###### go to CMSSW/ folder, and create subdir
 info "Removing subdirectory ${CMSSW_SUBDIR_NAME}/ in CMSSW/ folder"
-cd "${SCRIPT_DIR}/../CMSSW"
+cd "${SCRIPT_DIR}/../../CMSSW"
 rm -rf "${CMSSW_SUBDIR_NAME}"
 
 ################################################
