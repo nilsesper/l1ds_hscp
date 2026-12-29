@@ -4,7 +4,7 @@ from lib.python import path
 from lib.python import file
 from lib.python import arguments
 from lib.python import cms_dbs
-_relative_script_path = path.find_relative_script_path(scriptfile=__file__)
+_relative_script_path = path.relative_script_path(scriptfile=__file__)
 console.header(relative_script_path=_relative_script_path)
 
 import json

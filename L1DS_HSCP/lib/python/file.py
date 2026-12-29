@@ -1,7 +1,6 @@
 
 from lib.python import console
-
-import os
+from lib.python import path
 
 #######################################################
 
@@ -15,7 +14,7 @@ def write(*, filepath, data, verbose=1):
         console.out(f"done writing to file")
 
 ### load from local file
-def load(*, filepath):
+def load(*, filepath, verbose=1):
     filepath = path.exists_asfile(filepath)
     if verbose >= 1:
         console.out(f"reading from file {filepath}")

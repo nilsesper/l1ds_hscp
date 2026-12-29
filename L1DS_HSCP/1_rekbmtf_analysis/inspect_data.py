@@ -6,7 +6,7 @@ from lib.python import arguments
 from lib.python import cms_dbs
 from lib.python import root
 from lib.python import constants
-_relative_script_path = path.find_relative_script_path(scriptfile=__file__)
+_relative_script_path = path.relative_script_path(scriptfile=__file__)
 console.header(relative_script_path=_relative_script_path)
 
 #######################################################

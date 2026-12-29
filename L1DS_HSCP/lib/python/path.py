@@ -40,12 +40,12 @@ def expanded(*, path):
 def join(*, paths):
     return os.path.join(*paths)
 
-### find the script directory relative to the repo directory name defined at constants.CODE_BASE_DIR ("{REPO_BASEDIR}/L1DS_HSCP/")
-def find_relative_script_path(*, scriptfile):
+### return the script directory relative to the repo directory name defined at constants.CODE_BASE_DIR ("{REPO_BASEDIR}/L1DS_HSCP/")
+def relative_script_path(*, scriptfile):
     relative_script_path = str(pathlib.Path(scriptfile).resolve()).rpartition(f'/{constants.CODE_BASE_DIR}/')[2]
     return relative_script_path
 
-### absolute path of {REPO_BASEDIR}/L1DS_HSCP/, no matter which script calls it and from where
-def base_dir():
+### return the absolute path of {REPO_BASEDIR}/L1DS_HSCP/, no matter which script calls it and from where
+def base_path():
     return str(pathlib.Path(__file__).resolve().parents[2])
 
