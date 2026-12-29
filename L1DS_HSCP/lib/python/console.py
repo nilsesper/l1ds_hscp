@@ -1,6 +1,8 @@
 
 import rich
 import sys
+import os
+import subprocess
 
 ### print to terminal
 def out(s):
@@ -8,7 +10,7 @@ def out(s):
 
 ### raise exception in terminal, the program is stopped
 def error(s):
-    raise Exception(f"\n{s}")
+    raise Exception(f"{color.red}\n{s}{color.reset}")
 
 ### console text foreground colors
 class color:
@@ -74,4 +76,75 @@ def header(*, relative_script_path=None, verbose=1):
 ### print footer
 def footer(*, verbose=1):
     print(f"{color.cyan}++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++{color.reset}")
+
+### run console command as subprocess in the terminal / bash
+# command: bash command string to be executed
+# copy_env: if True, copy current bash env, else use clear env
+def command(*, command="", copy_env=False, verbose=1, print_cmd=True, print_cmdout=True, always_print_when_retval_not_zero=True, crash_when_retval_not_zero=True):
+    # print info
+    already_printed_cmd = False
+    if verbose >= 1:
+        out(f"Attempting to execute bash command")
+        if print_cmd == True and len(command) > 0:
+            for bash_command_line in command.split("\n"):
+                if bash_command_line != "":
+                    out(bash_command_line)
+        already_printed_cmd = True
+    # prepare cmd string
+    bash_command_chained = ""
+    is_first = True
+    for bash_command_line in command.split("\n"):
+            if bash_command_line != "":
+                if is_first == False:
+                    bash_command_chained += " && "    
+                bash_command_chained += f"{bash_command_line}"
+                is_first = False
+    subprocess_cmd_str = f"script -q -e -c '{bash_command_chained}' /dev/null"
+    # copy env if desired
+    if copy_env == True:
+        # get current env
+        cur_env = os.environ.copy()
+        # run command with env
+        completed_process = subprocess.run(
+            subprocess_cmd_str,
+            shell=True,
+            #check=True,
+            executable="/bin/bash",
+            env=cur_env,
+            capture_output=True,
+            text=True,
+        )
+    else:
+        # run command with env
+        completed_process = subprocess.run(
+            subprocess_cmd_str,
+            shell=True,
+            #check=True,
+            executable="/bin/bash",
+            capture_output=True,
+            text=True,
+        )
+    # extract info
+    returnvalue = completed_process.returncode
+    cmdout = completed_process.stdout
+    # stderr remains always empty due to the construction
+    # print info
+    if verbose >= 1 or (always_print_when_retval_not_zero == True and returnvalue != 0):
+        out(f"Completed bash command with return value {returnvalue}")
+        if print_cmd == True and len(command) > 0 and already_printed_cmd == False: # only print cmd once...
+            for bash_command_line in command.split("\n"):
+                if bash_command_line != "":
+                    out(bash_command_line)
+        if print_cmdout == True and len(cmdout) > 0:
+            for cmdout_line in cmdout.split("\n"):
+                if cmdout_line != "":
+                    if returnvalue == 0:
+                        out(cmdout_line)
+                    else:
+                        out(cmdout_line)
+    # raise exception if desired
+    if crash_when_retval_not_zero == True and returnvalue != 0:
+        error(f"Bash command completed with nonzero return value {returnvalue}")
+    # return info
+    return returnvalue, cmdout
 

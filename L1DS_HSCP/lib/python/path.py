@@ -27,10 +27,10 @@ def exists_asfile(*, filepath):
     return filepath
 
 ### check if path exists already as a directory
-def exists_asdir(*, dirpath):
-    if not os.path.isdir(dirpath):
-        console.error(f"path {dirpath} is no valid existing directory")
-    return dirpath
+def exists_asdir(*, path):
+    if not os.path.isdir(path):
+        console.error(f"path {path} is no valid existing directory")
+    return path
 
 ### absolute, expanded path
 def expanded(*, path):
@@ -48,4 +48,12 @@ def relative_script_path(*, scriptfile):
 ### return the absolute path of {REPO_BASEDIR}/L1DS_HSCP/, no matter which script calls it and from where
 def base_path():
     return str(pathlib.Path(__file__).resolve().parents[2])
+
+### return absolute path of the directory of the specified filepath, does not check whether the file exists
+def dir_of_file(*, filepath):
+    return os.path.dirname(expanded(path=filepath))
+
+### create directory at given path
+def create_directory(*, path):
+    return os.mkdir(path)
 

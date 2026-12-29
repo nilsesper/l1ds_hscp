@@ -19,7 +19,7 @@ config.Data.splitting = "Automatic"
 config.Data.lumiMask = "++++INPUT_LUMI_MASK++++"
 config.Data.runRange = "++++INPUT_RUN_RANGE++++"
 
-config.Data.outLFNDirBase = "++++CRAB_OUTPUT_BASEDIR++++"
+config.Data.outLFNDirBase = "++++CRAB_OUTPUT_DIR++++"
 
 config.Data.publication = False
 

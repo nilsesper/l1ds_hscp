@@ -8,10 +8,7 @@ header "$(relative_script_path)"
 
 ################################################
 ###### some hardcoded definitions
-### CMSSW folder subdir name
-CMSSW_SUBDIR_NAME="REKBMTF-FRANCESCO"
-### CMSSW version to be used
-CMSSW_VERSION="CMSSW_15_0_10"
+PROCESSING_STEP="REKBMTF-FRANCESCO"
 
 ################################################
 info "Run REKBMTF step on local file"
@@ -37,8 +34,8 @@ info2 "Output file: ${OUTPUT_FILE}"
 ###### go to proper directory and prepare environment
 info "Go to proper execution directory and prepare environment"
 cd "${BASE_DIR}/../CMSSW"
-cd "${CMSSW_SUBDIR_NAME}/"
-cd "${CMSSW_VERSION}/src/"
+cd "${PROCESSING_STEP}/"
+cd "${REKBMTF_FRANCESCO_CMSSW}/src/"
 info2 "Initializing CMSSW environment"
 cmsenv
 cd L1TriggerScouting/Utilities/python
@@ -47,7 +44,7 @@ info2 "Execution directory: $(realpath .)"
 ################################################
 ###### run the file
 info "Run the executable on the input file"
-CMSSW_CONFIG_FILE="${BASE_DIR}/1_rekbmtf_francesco/cmssw_config/kbmtFlatTableProducerSlow_noKCorr_cfg.py"
+CMSSW_CONFIG_FILE="${BASE_DIR}/REKBMTF-FRANCESCO/cmssw_config/kbmtFlatTableProducerSlow_noKCorr_cfg.py"
 cmsRun ${CMSSW_CONFIG_FILE} inputFiles=file:${INPUT_FILE} outputFile=file:${OUTPUT_FILE}
 
 ################################################

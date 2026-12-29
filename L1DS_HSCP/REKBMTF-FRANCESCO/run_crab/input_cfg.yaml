@@ -1,0 +1,113 @@
+
+#############################################
+###### 2024 CMS L1 Scouting ZeroBias Stream
+
+# data_type: "data"
+# data_label: "Scouting_2024H"
+# input_das_name: "/L1Scouting/Run2024H-v1/L1SCOUT"
+# input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions24/Cert_Collisions2024_378981_386951_Golden.json"
+# input_run_range: ""
+
+# data_type: "data"
+# data_label: "Scouting_2024I"
+# input_das_name: "/L1Scouting/Run2024I-v1/L1SCOUT"
+# input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions24/Cert_Collisions2024_378981_386951_Golden.json"
+# input_run_range: ""
+
+# data_type: "data"
+# input_das_name: "/L1Scouting/Run2024G-v1/L1SCOUT"
+# input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions24/Cert_Collisions2024_378981_386951_Golden.json"
+# data_label: "Scouting_2024G_383804-384149"
+# input_run_range: "383804-384149"
+# data_label: "Scouting_2024G_384150-384465"
+# input_run_range: "384150-384465"
+# data_label: "Scouting_2024G_384466-384876"
+# input_run_range: "384466-384876"
+# data_label: "Scouting_2024G_384877-385178"
+# input_run_range: "384877-385178"
+# data_label: "Scouting_2024G_385179-385511"
+# input_run_range: "385179-385511"
+# data_label: "Scouting_2024G_385512-385813"
+# input_run_range: "385512-385813"
+
+#############################################
+###### 2024 CMS L1 Scouting Selection Stream
+
+#############################################
+###### 2025 CMS L1 Scouting Selection Stream
+
+data_type: "data"
+data_label: "ScoutingSelection_2025A"
+input_das_name: "/L1ScoutingSelection/Run2025A-v1/L1SCOUT"
+input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Golden.json"
+input_run_range: "391658"
+
+# data_type: "data"
+# data_label: "ScoutingSelection_2025A"
+# input_das_name: "/L1ScoutingSelection/Run2025A-v1/L1SCOUT"
+# input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Golden.json"
+# input_run_range: ""
+
+# data_type: "data"
+# data_label: "ScoutingSelection_2025B"
+# input_das_name: "/L1ScoutingSelection/Run2025B-v1/L1SCOUT"
+# input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Golden.json"
+# input_run_range: ""
+
+# data_type: "data"
+# data_label: "ScoutingSelection_2025C"
+# input_das_name: "/L1ScoutingSelection/Run2025C-v1/L1SCOUT"
+# input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Golden.json"
+# input_run_range: ""
+
+# data_type: "data"
+# data_label: "ScoutingSelection_2025D"
+# input_das_name: "/L1ScoutingSelection/Run2025D-v1/L1SCOUT"
+# input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Golden.json"
+# input_run_range: ""
+
+# data_type: "data"
+# data_label: "ScoutingSelection_2025E"
+# input_das_name: "/L1ScoutingSelection/Run2025E-v1/L1SCOUT"
+# input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Golden.json"
+# input_run_range: ""
+
+# data_type: "data"
+# data_label: "ScoutingSelection_2025F"
+# input_das_name: "/L1ScoutingSelection/Run2025F-v1/L1SCOUT"
+# input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Golden.json"
+# input_run_range: ""
+
+# data_type: "data"
+# data_label: "ScoutingSelection_2025G"
+# input_das_name: "/L1ScoutingSelection/Run2025G-v1/L1SCOUT"
+# input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Golden.json"
+# input_run_range: ""
+
+#############################################
+###### 2025 CMS L1 Scouting Selection Stream
+
+# data_type: "data"
+# data_label: "ScoutingSelection_2026A"
+# input_das_name: "/L1ScoutingSelection/Run2026A-v1/L1SCOUT"
+# input_lumi_mask: "Cert_Collisions2026_401624_403937_golden.json"
+# input_run_range: ""
+
+# data_type: "data"
+# data_label: "ScoutingSelection_2026B"
+# input_das_name: "/L1ScoutingSelection/Run2026B-v1/L1SCOUT"
+# input_lumi_mask: "Cert_Collisions2026_401624_403937_golden.json"
+# input_run_range: ""
+
+# data_type: "data"
+# data_label: "ScoutingSelection_2026C"
+# input_das_name: "/L1ScoutingSelection/Run2026C-v1/L1SCOUT"
+# input_lumi_mask: "Cert_Collisions2026_401624_403937_golden.json"
+# input_run_range: ""
+
+# data_type: "data"
+# data_label: "ScoutingSelection_2026D"
+# input_das_name: "/L1ScoutingSelection/Run2026D-v1/L1SCOUT"
+# input_lumi_mask: "Cert_Collisions2026_401624_403937_golden.json"
+# input_run_range: ""
+

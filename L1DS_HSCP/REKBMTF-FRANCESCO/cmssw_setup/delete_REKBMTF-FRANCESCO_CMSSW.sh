@@ -8,17 +8,16 @@ header "$(relative_script_path)"
 
 ################################################
 ###### some hardcoded definitions
-### CMSSW folder subdir name
-CMSSW_SUBDIR_NAME="REKBMTF-FRANCESCO"
+PROCESSING_STEP="REKBMTF-FRANCESCO"
 
 ################################################
-info "Start removing the ${CMSSW_SUBDIR_NAME} CMSSW environment"
+info "Start removing the ${PROCESSING_STEP} CMSSW environment"
 
 ################################################
 ###### go to CMSSW/ folder, and create subdir
-info "Removing subdirectory ${CMSSW_SUBDIR_NAME}/ in CMSSW/ folder"
+info "Removing subdirectory ${PROCESSING_STEP}/ in CMSSW/ folder"
 cd "${BASE_DIR}/../CMSSW"
-rm -rf "${CMSSW_SUBDIR_NAME}"
+rm -rf "${PROCESSING_STEP}"
 
 ################################################
 ###### go back to the initial working directory, to not break anything

@@ -8,20 +8,17 @@ header "$(relative_script_path)"
 
 ################################################
 ###### some hardcoded definitions
-### CMSSW folder subdir name
-CMSSW_SUBDIR_NAME="REKBMTF-FRANCESCO"
-### CMSSW version to be used
-CMSSW_VERSION="CMSSW_15_0_10"
+PROCESSING_STEP="REKBMTF-FRANCESCO"
 
 ################################################
-info "Start preparing the ${CMSSW_SUBDIR_NAME} CMSSW environment"
+info "Start preparing the ${PROCESSING_STEP} CMSSW environment"
 
 ################################################
 ###### go to CMSSW/ folder, and create subdir
-info "Creating subdirectory ${CMSSW_SUBDIR_NAME}/ in CMSSW/ folder"
+info "Creating subdirectory ${PROCESSING_STEP}/ in CMSSW/ folder"
 cd "${BASE_DIR}/../CMSSW"
-mkdir "${CMSSW_SUBDIR_NAME}"
-cd "${CMSSW_SUBDIR_NAME}/"
+mkdir "${PROCESSING_STEP}"
+cd "${PROCESSING_STEP}/"
 
 ################################################
 ###### prepare CMSSW instance and use proper checkout
