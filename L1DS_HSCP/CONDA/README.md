@@ -7,9 +7,10 @@
     ```
     ./CONDA/install_env.sh /eos/user/n/nesper/conda/envs/nils-v1
     ```
-    > [!CAUTION]
-    > The path to the CONDA environment is hardcoded in the file [`lib/constants.env`], as the variable `CONDA_ENV_DIR`.
-    > Please modify this path accordingly after having installed the CONDA environment in your specified directory.
+
+> [!CAUTION]
+> The path to the CONDA environment is hardcoded in the file [`../lib/constants.env`](../lib/constants.env), as the variable `CONDA_ENV_DIR`.
+> Please modify this path accordingly after having installed the CONDA environment in your specified directory.
 
 ### Export CONDA environment
 - If you added some packages to the environment you can update (overwrite) the existing environment `.yaml` file, to keep it up to date:
