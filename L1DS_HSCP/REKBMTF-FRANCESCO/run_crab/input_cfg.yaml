@@ -37,16 +37,24 @@
 ###### 2025 CMS L1 Scouting Selection Stream
 
 # data_type: "data"
-# data_label: "ScoutingSelection_2025A"
-# input_das_name: "/L1ScoutingSelection/Run2025A-v1/L1SCOUT"
+# data_label: "ScoutingSelection_2025B"
+# input_das_name: "/L1ScoutingSelection/Run2025B-v1/L1SCOUT"
 # input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Golden.json"
-# input_run_range: "" # dataset_range=390881-391529
+# input_run_range: "392000-392158" # dataset_range=391531-392158
+
+###### here is the real data:
 
 data_type: "data"
-data_label: "ScoutingSelection_2025B"
-input_das_name: "/L1ScoutingSelection/Run2025B-v1/L1SCOUT"
+data_label: "ScoutingSelection_2025A"
+input_das_name: "/L1ScoutingSelection/Run2025A-v1/L1SCOUT"
 input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Golden.json"
-input_run_range: "392000-392158" # dataset_range=391531-392158
+input_run_range: "" # dataset_range=390881-391529
+
+# data_type: "data"
+# data_label: "ScoutingSelection_2025B"
+# input_das_name: "/L1ScoutingSelection/Run2025B-v1/L1SCOUT"
+# input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Golden.json"
+# input_run_range: "" # dataset_range=391531-392158
 
 # data_type: "data"
 # data_label: "ScoutingSelection_2025C"

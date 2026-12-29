@@ -6,7 +6,7 @@ CMSSW directory: `cd CMSSW_15_0_10/src/`
 
 CMSSW subdirectory: `cd L1TriggerScouting/Utilities/python`
 
-CMSSW command: `cmsRun kbmtFlatTableProducerSlow_cfg.py inputFiles=file:${INPUT_FILE} outputFile=file:${OUTPUT_FILE}`
+CMSSW command: `cmsRun cmssw_config/kbmtFlatTableProducerSlow_noKCorr_cfg.py inputFiles=file:${INPUT_FILE} outputFile=file:${OUTPUT_FILE}`
 
 CMSSW config includes the following path:
 - `process.skimMuons`:
@@ -30,7 +30,7 @@ CMSSW config includes the following path:
     - Input file event key: `kbmtfConvert`
     - Accept all stubs of the following BX range as input:
         - Stub BX condition: `stubBX in [curBx-bxL, curBx+bxH]`, defined by parameters `bxL` and `bxH`
-        - Currently: `stubBx in [curBx-1, curBx+7]`, i.e. a range of 8 BX
+        - Currently: `stubBx in [curBx-1, curBx+7]`, i.e. a range of 9 BX
     - Actual Kalman Filter implementation and logic is borrowed from L1 Trigger offline implementation of CMSSW (with Cecile's / Francesco's changes)
         - Kalman Filter track finder defined at `L1Trigger/L1TMuonBarrel/src/L1TMuonBarrelKalmanTrackFinder.cc`
         - Kalman Filter algorithm defined at `L1Trigger/L1TMuonBarrel/src/L1TMuonBarrelKalmanAlgo.cc`
@@ -82,7 +82,7 @@ CMSSW directory: `cd CMSSW_15_0_10/src/`
 
 CMSSW subdirectory: `cd L1TriggerScouting/Utilities/python`
 
-CMSSW command: `cmsRun kbmtFlatTableProducerSlow_cfg.py inputFiles=file:${INPUT_FILE} outputFile=file:${OUTPUT_FILE}`
+CMSSW command: `cmsRun cmssw_config/kbmtFlatTableProducerSimulation_noKCorr_cfg.py inputFiles=file:${INPUT_FILE} outputFile=file:${OUTPUT_FILE}`
 
 CMSSW config includes the following path:
 - `process.esProd`
@@ -112,7 +112,7 @@ CMSSW config includes the following path:
     - Input file event key: `kbmtfConvert`
     - Accept all stubs of the following BX range as input:
         - Stub BX condition: `stubBX in [curBx-bxL, curBx+bxH]`, defined by parameters `bxL` and `bxH`
-        - Currently: `stubBx in [curBx-1, curBx+9]`, i.e. a range of 10 BX
+        - Currently: `stubBx in [curBx-1, curBx+9]`, i.e. a range of 11 BX
         - Also has to specify the actual BXs here: -1 to 8
     - Actual Kalman Filter implementation and logic is borrowed from L1 Trigger offline implementation of CMSSW (with Cecile's / Francesco's changes)
         - Kalman Filter track finder defined at `L1Trigger/L1TMuonBarrel/src/L1TMuonBarrelKalmanTrackFinder.cc`
@@ -136,8 +136,8 @@ CMSSW config includes the following path:
     - Input file event key: `genParticles`
     - Particle selection (OR-ed together):
         - Particle status 1: "particle not decayed or fragmented, represents the final state as given by the generator"
-        - PDG ID +-32: Particle is a `\tau'`
-        - PDG ID +- 17: Particle is a `Z'0`
+        - PDG ID +- 17: Particle is a `\tau'`
+        - PDG ID +- 32: Particle is a `Z'0`
     - Output file event key: `Gen`
 - `process.hltTable`
     - Take high-level trigger (HLT) decision, and fill into `OrbitFlatTable` output format
