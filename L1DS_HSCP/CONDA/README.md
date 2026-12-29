@@ -1,0 +1,16 @@
+
+# Python CONDA environment
+
+## Install CONDA environment
+- Make sure that you have CONDA installed. You can check this by typing `conda`, and checking if you get an error.
+- Install the environment based on the specification in the `.yaml` file, and specify the location where it should be installed:
+    ```
+    ./CONDA/install_env.sh /eos/user/n/nesper/conda/envs/nils-v1
+    ```
+
+### Export CONDA environment
+- If you added some packages to the environment you can update (overwrite) the existing environment `.yaml` file, to keep it up to date:
+    ```
+    ./CONDA/export_env.sh
+    ```
+
