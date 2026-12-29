@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+source "$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")/../lib/bash/init.sh"
+enable_error_trap
+SCRIPT_DIR="$(script_dir)"
+WORKING_DIR="$(pwd)"
+header "$(relative_script_path)"
+
+################################################
+###### some hardcoded definitions
+### CMSSW folder subdir name
+CMSSW_SUBDIR_NAME="REKBMTF"
+### CMSSW version to be used
+CMSSW_VERSION="CMSSW_15_0_10"
+
+################################################
+info "Run REKBMTF step on local file"
+
+################################################
+###### command line argument handling
+### define and check argument syntax of this script
+N_ARGUMENTS=2
+ARGUMENT_DESCRIPTION="<INPUT_FILE> <OUTPUT_FILE>"
+if [ "$#" -ne $N_ARGUMENTS ]; then
+    error "Usage: $0 ${ARGUMENT_DESCRIPTION}"
+    error "Error: expected ${N_ARGUMENTS} arguments, got $#"
+    exit 1
+fi
+### extract argument information
+INPUT_FILE="$(realpath -e -- "$1")"
+OUTPUT_FILE="$(realpath -m -- "$2")"
+### print file paths
+info2 "Input file:  ${INPUT_FILE}"
+info2 "Output file: ${OUTPUT_FILE}"
+
+################################################
+###### go to proper directory and prepare environment
+info "Go to proper execution directory and prepare environment"
+cd "${SCRIPT_DIR}/../../CMSSW"
+cd "${CMSSW_SUBDIR_NAME}/"
+cd "${CMSSW_VERSION}/src/"
+info2 "Initializing CMSSW environment"
+cmsenv
+cd L1TriggerScouting/Utilities/python
+info2 "Execution directory: $(realpath .)"
+
+################################################
+###### run the file
+info "Run the executable on the input file"
+cmsRun kbmtFlatTableProducerSimulation_cfg.py inputFiles=file:${INPUT_FILE} outputFile=file:${OUTPUT_FILE}
+
+################################################
+###### go back to the initial working directory, to not break anything
+cd "${WORKING_DIR}"
+info "Done"
+footer
