@@ -24,3 +24,6 @@ config.Data.outLFNDirBase = "++++CRAB_OUTPUT_DIR++++"
 config.Data.publication = False
 
 config.Site.storageSite = "++++CRAB_STORAGE_SITE++++"
+
+config.JobType.numCores = 1
+#config.JobType.maxMemoryMB = 2000

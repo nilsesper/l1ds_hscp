@@ -44,18 +44,14 @@ input_config.dry_run = dry_run
 
 #######################################################
 
-prefix = f"crab_{PROCESSING_STEP}"
+prefix = f"{PROCESSING_STEP}"
 label = f"{input_config.data_type}{input_config.data_label}"
 submission_name = f"{prefix}_{label}_{timestamp_str}"
+input_config.submission_name = submission_name
 
 ###### create and prepare submission path, where all info about this submission is stored
 submission_path = path.join(paths=[crab_base_path, submission_name])
 path.create_directory(path=submission_path)
-
-###### create and prepare crab working directory / workarea
-### prepare crab work area
-crab_workarea_path = path.join(paths=[submission_path, "crab_project"])
-path.create_directory(path=crab_workarea_path)
 
 ###### prepare crab output directory
 ### if the submission path should be used, just create a subdirectory there
@@ -66,6 +62,10 @@ else:
     if crab_output_basepath is None:
         console.error("if use_submission_path_as_output_basepath=False, crab_output_basepath must not be None")
     crab_output_path = crab_output_basepath
+### crab needs /store/user/... instead of /eos/...
+crab_output_lfn = crab_output_path
+for eos_path in ["/eos/user/n/nesper/", "/eos/home-n/nesper/"]:
+    crab_output_lfn = crab_output_lfn.replace(eos_path, "/store/user/nesper/")
 
 ###### prepare cmssw config file
 ### copy template file to work area
@@ -87,12 +87,12 @@ file.copy(source=crab_config_template_filepath, target=crab_config_filepath)
 ### prepare cmssw wildcards and replace them in the file
 crab_config_wildcards = {
     "++++CRAB_REQUESTNAME++++": submission_name,
-    "++++CRAB_WORKAREA++++": crab_workarea_path,
+    "++++CRAB_WORKAREA++++": submission_path,
     "++++CMSSW_CONFIGFILE++++": cmssw_config_filepath,
     "++++INPUT_DAS_NAME++++": input_config.input_das_name,
     "++++INPUT_LUMI_MASK++++": input_config.input_lumi_mask,
     "++++INPUT_RUN_RANGE++++": input_config.input_run_range,
-    "++++CRAB_OUTPUT_DIR++++": crab_output_path,
+    "++++CRAB_OUTPUT_DIR++++": crab_output_lfn,
     "++++CRAB_STORAGE_SITE++++": crab_storage_site,
 }
 file.replace_wildcards(filepath=crab_config_filepath, wildcards=crab_config_wildcards)
@@ -102,7 +102,7 @@ input_config_backup_filename = f"input_cfg.yaml"
 input_config_backup_filepath = path.join(paths=[submission_path, input_config_backup_filename])
 file.write_yaml(filepath=input_config_backup_filepath, data=classes.to_dict(object=input_config))
 
-###### run actual submission
+###### run actual crab command
 ### prepare command sequence
 command_str = f""
 command_str += f"source /cvmfs/cms.cern.ch/cmsset_default.sh \n"
@@ -114,7 +114,7 @@ if dry_run:
 else:
     command_str += f"crab submit -c {crab_config_filepath} \n"
 ### run command sequence
-_, _ = console.command(command=command_str, copy_env=False)
+_, _ = console.command(command=command_str, copy_env=False, live=True)
 
 #######################################################
 

@@ -11,7 +11,7 @@ def runs(*, dataset):
 
 ### return run range (min, max) in a dataset
 def run_range(*, dataset):
-    run_list = runs(dataset)
+    run_list = runs(dataset=dataset)
     min_max = f"{run_list[0]}-{run_list[-1]}"
     return min_max
 

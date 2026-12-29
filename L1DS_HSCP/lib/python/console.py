@@ -49,7 +49,6 @@ class bgcolor:
     cyan ='\033[0;46m'
     white ='\033[0;47m'
 
-
 ### suppress print statements (redirect from stdout away to devnull)
 # usage: execute code where print should be suppressed inside "with noprint():"
 class noprint:
@@ -77,14 +76,17 @@ def header(*, relative_script_path=None, verbose=1):
 def footer(*, verbose=1):
     print(f"{color.cyan}++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++{color.reset}")
 
+### environment variables that a clean env keeps
+CLEAN_ENV_KEEP = ["HOME", "USER", "LOGNAME", "TERM", "LANG", "KRB5CCNAME", "X509_USER_PROXY"]
+
 ### run console command as subprocess in the terminal / bash
 # command: bash command string to be executed
 # copy_env: if True, copy current bash env, else use clear env
-def command(*, command="", copy_env=False, verbose=1, print_cmd=True, print_cmdout=True, always_print_when_retval_not_zero=True, crash_when_retval_not_zero=True):
+def command(*, command="", copy_env=False, verbose=1, print_cmd=True, print_cmdout=True, always_print_when_retval_not_zero=True, crash_when_retval_not_zero=True, live=False):
     # print info
     already_printed_cmd = False
     if verbose >= 1:
-        out(f"Attempting to execute bash command")
+        out(f"attempting to execute bash command")
         if print_cmd == True and len(command) > 0:
             for bash_command_line in command.split("\n"):
                 if bash_command_line != "":
@@ -111,26 +113,30 @@ def command(*, command="", copy_env=False, verbose=1, print_cmd=True, print_cmdo
             #check=True,
             executable="/bin/bash",
             env=cur_env,
-            capture_output=True,
+            capture_output=(not live),
             text=True,
         )
     else:
+        clean_env = {name: os.environ[name] for name in CLEAN_ENV_KEEP if name in os.environ}  # new
+        clean_env["PATH"] = "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"                     # new
+        clean_env["SHELL"] = "/bin/bash"                                                       # new
         # run command with env
         completed_process = subprocess.run(
             subprocess_cmd_str,
             shell=True,
             #check=True,
             executable="/bin/bash",
-            capture_output=True,
+            env=clean_env,                                                                     # new
+            capture_output=(not live),
             text=True,
         )
     # extract info
     returnvalue = completed_process.returncode
-    cmdout = completed_process.stdout
+    cmdout = completed_process.stdout or ""
     # stderr remains always empty due to the construction
     # print info
     if verbose >= 1 or (always_print_when_retval_not_zero == True and returnvalue != 0):
-        out(f"Completed bash command with return value {returnvalue}")
+        out(f"completed bash command with return value {returnvalue}")
         if print_cmd == True and len(command) > 0 and already_printed_cmd == False: # only print cmd once...
             for bash_command_line in command.split("\n"):
                 if bash_command_line != "":
@@ -144,7 +150,7 @@ def command(*, command="", copy_env=False, verbose=1, print_cmd=True, print_cmdo
                         out(cmdout_line)
     # raise exception if desired
     if crash_when_retval_not_zero == True and returnvalue != 0:
-        error(f"Bash command completed with nonzero return value {returnvalue}")
+        error(f"bash command completed with nonzero return value {returnvalue}")
     # return info
     return returnvalue, cmdout
 

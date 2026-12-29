@@ -35,7 +35,7 @@ conda activate ${CONDA_ENV_DIR}
 ###### python path preparation, to include the custom code as libraries
 info "Adding variables to PYTHONPATH"
 ### l1ds_hscp lib base path
-PATH_l1ds_hscp_lib="${SCRIPT_DIR}/lib"
+PATH_l1ds_hscp_lib="${SCRIPT_DIR}"
 export PYTHONPATH="${PYTHONPATH}:${PATH_l1ds_hscp_lib}"
 info2 "PYTHONPATH += ${PATH_l1ds_hscp_lib}"
 
