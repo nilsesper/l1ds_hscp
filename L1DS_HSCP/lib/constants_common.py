@@ -1,6 +1,11 @@
 
 #######################################################
-###### commonly shared constants
+###### commonly shared constants between bash and python
+### [!] this file is read by python AND bash, so only use lines like NAME="value":
+###     - no spaces around the =
+###     - always with quotes
+###     - no $, ` or \ in the value
+###     - no other python or bash code
 
 ### hardcoded absolute path to conda environment
 ### [!] has to be adapted by the user after the first installation

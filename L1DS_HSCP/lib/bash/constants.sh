@@ -4,5 +4,5 @@ _LIB_CONSTANTS_LOADED=1
 
 ################################################
 
-### load all shared constants, defined in lib/constants.env
-source "${_LIB_DIR}/../constants.env"
+### load all shared constants, defined in lib/constants_common.py
+source "${_LIB_DIR}/../constants_common.py"
