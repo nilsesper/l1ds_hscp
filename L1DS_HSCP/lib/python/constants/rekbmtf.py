@@ -1,24 +1,23 @@
 
-from types import SimpleNamespace
 import numpy as np
 
 #######################################################
 ###### REKBMTF-CECILE: processing step specific constants
 
-REKBMTF_CECILE = SimpleNamespace(
+class REKBMTF_CECILE:
 
     #######################################
     ### output file format for data
-    OUTPUT_DATA = SimpleNamespace(
+    class OUTPUT_DATA:
         ### output event column names and data types
         EVENT_COLUMNS = {
             "run": np.uint32,
             "luminosityBlock": np.uint32,
             "bunchCrossing": np.uint32,
             "orbitNumber": np.uint32,
-        },
+        }
         ### output KBMTF track column prefix, names, and data types
-        TRACK_PREFIX = "L1KBMTFSkimmed",
+        TRACK_PREFIX = "L1KBMTFSkimmed"
         TRACK_COLUMNS = {
             "pt": np.float32,
             "eta": np.float32,
@@ -68,9 +67,9 @@ REKBMTF_CECILE = SimpleNamespace(
             "met_bxm7": np.float32,
             "met_bxm8": np.float32,
             "met_bxm9": np.float32,
-        },
+        }
         ### output l1 muon (gmt) column prefix, names, and data types
-        MUON_PREFIX = "SkimmedL1Mu",
+        MUON_PREFIX = "SkimmedL1Mu"
         MUON_COLUMNS = {
             "pt": np.float32,
             "eta": np.float32,
@@ -82,12 +81,11 @@ REKBMTF_CECILE = SimpleNamespace(
             "ptUnconstrained": np.float32,
             "etaAtVtx": np.float32,
             "phiAtVtx": np.float32,
-        },
-    ),
+        }
 
     #######################################
     ### output file format for simulation
-    OUTPUT_SIM = SimpleNamespace(
+    class OUTPUT_SIM:
         ### output event column names and data types
         EVENT_COLUMNS = {
             "run": np.uint32,
@@ -95,9 +93,9 @@ REKBMTF_CECILE = SimpleNamespace(
             "bunchCrossing": np.uint32,
             "orbitNumber": np.uint32,
             "event": np.uint64,
-        },
+        }
         ### output KBMTF track column prefix, names, and data types
-        TRACK_PREFIX = "L1KBMTFSkimmed",
+        TRACK_PREFIX = "L1KBMTFSkimmed"
         TRACK_COLUMNS = {
             "pt": np.float32,
             "eta": np.float32,
@@ -131,9 +129,9 @@ REKBMTF_CECILE = SimpleNamespace(
             "s4Sector": np.int16,
             "s4Wheel": np.int16,
             "s4Bx": np.int16,
-        },
+        }
         ### output l1 muon (gmt) column prefix, names, and data types
-        MUON_PREFIX = "SkimmedL1Mu",
+        MUON_PREFIX = "SkimmedL1Mu"
         MUON_COLUMNS = {
             "pt": np.float32,
             "eta": np.float32,
@@ -145,28 +143,26 @@ REKBMTF_CECILE = SimpleNamespace(
             "ptUnconstrained": np.float32,
             "etaAtVtx": np.float32,
             "phiAtVtx": np.float32,
-        },
-    ),
+        }
 
-)
 
 #######################################################
 ###### REKBMTF-FRANCESCO: processing step specific constants
 
-REKBMTF_FRANCESCO = SimpleNamespace(
+class REKBMTF_FRANCESCO:
 
     #######################################
     ### output file format for data
-    OUTPUT_DATA = SimpleNamespace(
+    class OUTPUT_DATA:
         ### output event column names and data types
         EVENT_COLUMNS = {
             "run": np.uint32,
             "luminosityBlock": np.uint32,
             "bunchCrossing": np.uint32,
             "orbitNumber": np.uint32,
-        },
+        }
         ### output KBMTF track column prefix, names, and data types
-        TRACK_PREFIX = "L1KBMTFSlow",
+        TRACK_PREFIX = "L1KBMTFSlow"
         TRACK_COLUMNS = {
             "pt": np.float32,
             "eta": np.float32,
@@ -224,9 +220,9 @@ REKBMTF_FRANCESCO = SimpleNamespace(
             "met_bxm7": np.float32,
             "met_bxm8": np.float32,
             "met_bxm9": np.float32,
-        },
+        }
         ### output l1 muon (gmt) column prefix, names, and data types
-        MUON_PREFIX = "SkimmedL1Mu",
+        MUON_PREFIX = "SkimmedL1Mu"
         MUON_COLUMNS = {
             "pt": np.float32,
             "eta": np.float32,
@@ -238,12 +234,11 @@ REKBMTF_FRANCESCO = SimpleNamespace(
             "ptUnconstrained": np.float32,
             "etaAtVtx": np.float32,
             "phiAtVtx": np.float32,
-        },
-    ),
+        }
 
     #######################################
     ### output file format for simulation
-    OUTPUT_SIM = SimpleNamespace(
+    class OUTPUT_SIM:
         ### output event column names and data types
         EVENT_COLUMNS = {
             "run": np.uint32,
@@ -251,9 +246,9 @@ REKBMTF_FRANCESCO = SimpleNamespace(
             "bunchCrossing": np.uint32,
             "orbitNumber": np.uint32,
             "event": np.uint64,
-        },
+        }
         ### output KBMTF track column prefix, names, and data types
-        TRACK_PREFIX = "L1KBMTFSkimmed",
+        TRACK_PREFIX = "L1KBMTFSkimmed"
         TRACK_COLUMNS = {
             "pt": np.float32,
             "eta": np.float32,
@@ -293,9 +288,9 @@ REKBMTF_FRANCESCO = SimpleNamespace(
             "s4Wheel": np.int16,
             "s4PhiB": np.int16,
             "s4Bx": np.int16,
-        },
+        }
         ### output l1 muon (gmt) column prefix, names, and data types
-        MUON_PREFIX = "SkimmedL1Mu",
+        MUON_PREFIX = "SkimmedL1Mu"
         MUON_COLUMNS = {
             "pt": np.float32,
             "eta": np.float32,
@@ -307,7 +302,4 @@ REKBMTF_FRANCESCO = SimpleNamespace(
             "ptUnconstrained": np.float32,
             "etaAtVtx": np.float32,
             "phiAtVtx": np.float32,
-        },
-    ),
-    
-)
+        }

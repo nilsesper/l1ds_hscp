@@ -1,15 +1,14 @@
 
-from types import SimpleNamespace
 import numpy as np
 
 #######################################################
 ###### SKIMMING-NILS: processing step specific constants
 
-SKIMMING_NILS = SimpleNamespace(
+class SKIMMING_NILS:
 
     #######################################
     ### output file format for data
-    OUTPUT_DATA = SimpleNamespace(
+    class OUTPUT_DATA:
         ### output column names and data types, same as SKIMMING-FRANCESCO
         COLUMNS = {
             ### event info
@@ -55,12 +54,11 @@ SKIMMING_NILS = SimpleNamespace(
             "met_bxm3": np.float32,
             "met_bxm4": np.float32,
             "met_bxm5": np.float32,
-        },
-    ),
+        }
 
     #######################################
     ### output file format for simulation
-    OUTPUT_SIM = SimpleNamespace(
+    class OUTPUT_SIM:
         ### output column names and data types, same as SKIMMING-FRANCESCO
         COLUMNS = {
             ### event info
@@ -118,12 +116,8 @@ SKIMMING_NILS = SimpleNamespace(
             "genCharge2": np.float32,
             "genMass2": np.float32,
             "genpdgID2": np.float32,
-        },
+        }
         ### output columns with several values per event
         LIST_COLUMNS = {
             "L1MET_pt": np.float32,
-        },
-    ),
-
-)
-
+        }

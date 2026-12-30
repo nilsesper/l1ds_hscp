@@ -2,7 +2,6 @@
 from types import SimpleNamespace
 import pathlib
 import shlex
-import numpy as np
 
 #######################################################
 ###### COMMON: global constants stored in lib/constants.env
@@ -14,4 +13,3 @@ COMMON = SimpleNamespace(**dict(item.split("=", 1) for item in shlex.split(_cons
 
 ### convert space-separated strings to lists
 COMMON.PROCESSING_STEPS = COMMON.PROCESSING_STEPS.split()
-
