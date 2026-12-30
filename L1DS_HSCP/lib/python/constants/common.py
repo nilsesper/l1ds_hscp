@@ -9,7 +9,7 @@ import numpy as np
 ###### those constants are shared between bash and python
 
 ### load all shared constants and add them as python constants to this file
-_constants_env_file = pathlib.Path(__file__).resolve().parents[1] / "constants.env"
+_constants_env_file = pathlib.Path(__file__).resolve().parents[2] / "constants.env"
 COMMON = SimpleNamespace(**dict(item.split("=", 1) for item in shlex.split(_constants_env_file.read_text(), comments=True)))
 
 ### convert space-separated strings to lists
