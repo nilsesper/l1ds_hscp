@@ -4,12 +4,21 @@ This is the base directory of the analysis code framework.
 
 - Each subdirectory contains the relevant scripts, and its own `README.md` file with instructions
 - The analysis steps are executed in the following order:
-    - [`SIMULATION/`](SIMULATION/)* or [`DATASET-COLLECTION/`](DATASET-COLLECTION/)*
-    - [`REKBMTF-FRANCESCO/`](REKBMTF-FRANCESCO/) or [`REKBMTF-CECILE/`](REKBMTF-CECILE/)*
-    - [`SKIMMING-FRANCESCO/`](SKIMMING-FRANCESCO/)* or [`SKIMMING-NILS/`](SKIMMING-NILS/)*
-    - [`CATEGORIZATION/`](CATEGORIZATION/)*
-    - [`LIMIT-SETTING/`](LIMIT-SETTING/)*
-`*`: Not ready yet
+    - Simulation or dataset collection:
+        - [`SIMULATION/`](SIMULATION/)*
+        - [`DATASET-COLLECTION/`](DATASET-COLLECTION/)*
+    - Offline rerunning of the Kalman Muon Barrel Track Finder (KBMTF) algorithm on the scouted L1 trigger stubs:
+        - [`REKBMTF-FRANCESCO/`](REKBMTF-FRANCESCO/)
+        - [`REKBMTF-CECILE/`](REKBMTF-CECILE/)*
+    - Skimming of the KBMTF tracks, and calculation of higher-level quantities, and duplicate removal:
+        - [`SKIMMING-FRANCESCO/`](SKIMMING-FRANCESCO/)*
+        - [`SKIMMING-NILS/`](SKIMMING-NILS/)*
+    - Actual analysis of flat format files, applications of cuts and corrections, categorization of events, and filling of histograms:
+        - [`CATEGORIZATION/`](CATEGORIZATION/)*
+    - Statistical analysis and limit setting with COMBINE tool:
+        - [`LIMIT-SETTING/`](LIMIT-SETTING/)*
+
+*: Not ready yet
 
 ### Once when installing
 - Set up the [`CONDA/`](CONDA/) environment (specific installation script is included in the CONDA subdirectory)
