@@ -37,7 +37,7 @@ import mplhep as hep
 from matplotlib.ticker import MaxNLocator, AutoMinorLocator
 
 h_gmt_per_bx = hist.Hist(
-    hist.axis.Regular(constants.conversion.N_BX_PER_ORBIT + 1, -0.5, constants.conversion.N_BX_PER_ORBIT + 0.5, name="bx", label="bunch crossing",
+    hist.axis.Regular(constants.CONVERSION.N_BX_PER_ORBIT + 1, -0.5, constants.CONVERSION.N_BX_PER_ORBIT + 0.5, name="bx", label="bunch crossing",
                       underflow=False, overflow=False),
     storage=hist.storage.Weight(),
 )
@@ -59,7 +59,7 @@ fig.savefig(output_plotpath)
 #######################################################
 
 h_stub_per_bx = hist.Hist(
-    hist.axis.Regular(constants.conversion.N_BX_PER_ORBIT + 1, -0.5, constants.conversion.N_BX_PER_ORBIT + 0.5, name="bx", label="bunch crossing",
+    hist.axis.Regular(constants.CONVERSION.N_BX_PER_ORBIT + 1, -0.5, constants.CONVERSION.N_BX_PER_ORBIT + 0.5, name="bx", label="bunch crossing",
                       underflow=False, overflow=False),
     storage=hist.storage.Weight(),
 )

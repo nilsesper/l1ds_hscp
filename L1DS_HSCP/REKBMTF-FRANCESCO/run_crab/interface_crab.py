@@ -33,7 +33,7 @@ if args.submission is not None:
     crab_run_path = path.join(paths=[submission_path, f"crab_{input_config.submission_name}"])
     crab_dir_option = f"-d {crab_run_path}"
 else:
-    crab_run_path = path.join(paths=[base_path, "..", constants.common.CRAB_BASE_DIR])
+    crab_run_path = path.join(paths=[base_path, "..", constants.COMMON.CRAB_BASE_DIR])
     crab_dir_option = ""
 
 #######################################################
@@ -42,7 +42,7 @@ else:
 ### prepare command sequence
 command_str = f""
 command_str += f"source /cvmfs/cms.cern.ch/cmsset_default.sh \n"
-command_str += f"cd {base_path}/../CMSSW/{PROCESSING_STEP}/{constants.common.REKBMTF_FRANCESCO_CMSSW}/src \n"
+command_str += f"cd {base_path}/../CMSSW/{PROCESSING_STEP}/{constants.COMMON.REKBMTF_FRANCESCO_CMSSW}/src \n"
 command_str += f"cmsenv \n"
 command_str += f"cd {crab_run_path} \n"
 command_str += f"crab {args.command} {crab_dir_option} \n"

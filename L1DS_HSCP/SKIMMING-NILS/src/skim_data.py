@@ -13,9 +13,8 @@ parser.add(long="chunk_size", type="str", required=False, default="200 MB", help
 args = parser.parse()
 
 verbose = args.verbosity
-input_filepath = path.exists_asfile(filepath=args.input)
-output_filepath = path.expanded(path=args.output)
-output_file_dir = path.exists_asdir(path.dir_of_file(filepath=output_filepath))
+input_filepath = path.exists_asfile(filepath=path.expanded(path=args.input))
+output_filepath = path.exists_as_dir_of_file(filepath=path.expanded(path=args.output))
 
 #######################################################
 

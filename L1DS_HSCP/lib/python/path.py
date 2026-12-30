@@ -32,6 +32,11 @@ def exists_asdir(*, path):
         console.error(f"path {path} is no valid existing directory")
     return path
 
+### check if path where the file is exists, not the file itself (to validate an output directory of a file that is yet to be created)
+def exists_as_dir_of_file(*, filepath):
+    file_dir = exists_asdir(path=dir_of_file(filepath=filepath))
+    return filepath
+
 ### absolute, expanded path
 def expanded(*, path):
     return os.path.abspath(path)
@@ -40,9 +45,9 @@ def expanded(*, path):
 def join(*, paths):
     return os.path.join(*paths)
 
-### return the script directory relative to the repo directory name defined at constants.common.CODE_BASE_DIR ("{REPO_BASEDIR}/L1DS_HSCP/")
+### return the script directory relative to the repo directory name defined at constants.COMMON.CODE_BASE_DIR ("{REPO_BASEDIR}/L1DS_HSCP/")
 def relative_script_path(*, scriptfile):
-    relative_script_path = str(pathlib.Path(scriptfile).resolve()).rpartition(f'/{constants.common.CODE_BASE_DIR}/')[2]
+    relative_script_path = str(pathlib.Path(scriptfile).resolve()).rpartition(f'/{constants.COMMON.CODE_BASE_DIR}/')[2]
     return relative_script_path
 
 ### return the absolute path of {REPO_BASEDIR}/L1DS_HSCP/, no matter which script calls it and from where

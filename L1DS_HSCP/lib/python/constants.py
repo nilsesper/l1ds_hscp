@@ -9,15 +9,15 @@ import shlex
 
 ### load all shared constants and add them as python constants to this file
 _constants_env_file = pathlib.Path(__file__).resolve().parents[1] / "constants.env"
-common = SimpleNamespace(**dict(item.split("=", 1) for item in shlex.split(_constants_env_file.read_text(), comments=True)))
+COMMON = SimpleNamespace(**dict(item.split("=", 1) for item in shlex.split(_constants_env_file.read_text(), comments=True)))
 
 ### convert space-separated strings to lists
-common.PROCESSING_STEPS = common.PROCESSING_STEPS.split()
+COMMON.PROCESSING_STEPS = COMMON.PROCESSING_STEPS.split()
 
 #######################################################
 ###### CONVERSION: constants for unit conversions
 
-conversion = SimpleNamespace(
+CONVERSION = SimpleNamespace(
     ### bx to nanosecond conversion
     BX_TO_NS = 25,
     ### no of bxs in lhc orbit
@@ -27,8 +27,9 @@ conversion = SimpleNamespace(
 #######################################################
 ###### SKIMMING-NILS: processing step specific constants
 
-skimming_nils = SimpleNamespace(
-
+SKIMMING_NILS = SimpleNamespace(
+    ### name of reKBMTF file keys, which hold the tracks
+    TRACK_KEYS = 0,
 )
 
 
