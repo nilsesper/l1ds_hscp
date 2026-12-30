@@ -46,6 +46,7 @@ scram b -j 8
 ###### compile the C++ script from Francesco's repo
 info "Compile the duplicate removal"
 cd L1ScoutingAnalysisRDataFrame/NtupleAnalyzer/scripts
+sed -i '1i #include <iostream>' tr_Tree.h # missing #include in Francesco's code, does not compile otherwise
 ./Make.sh RemoveDuplicate.cc
 [ -x RemoveDuplicate.exe ] # Make.sh gives no error code if the compilation fails
 

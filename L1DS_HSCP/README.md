@@ -14,9 +14,9 @@ This is the base directory of the analysis code framework.
         - [`SKIMMING-FRANCESCO/`](SKIMMING-FRANCESCO/)*
         - [`SKIMMING-NILS/`](SKIMMING-NILS/)*
     - Actual analysis of flat format files, applications of cuts and corrections, categorization of events, and filling of histograms:
-        - [`CATEGORIZATION/`](CATEGORIZATION/)*
-    - Statistical analysis and limit setting with COMBINE tool:
-        - [`LIMIT-SETTING/`](LIMIT-SETTING/)*
+        - [`CATEGORIZATION-FRANCESCO/`](CATEGORIZATION-FRANCESCO/)*
+    - Fitting, statistical analysis, and limit setting with COMBINE tool:
+        - [`COMBINE-FRANCESCO/`](CATEGORIZATION-FRANCESCO/)*
 
 *: Not ready yet
 
