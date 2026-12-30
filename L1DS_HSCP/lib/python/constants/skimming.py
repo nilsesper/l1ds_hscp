@@ -6,10 +6,12 @@ import numpy as np
 ###### SKIMMING-NILS: processing step specific constants
 
 SKIMMING_NILS = SimpleNamespace(
+
+    #######################################
     ### output file format for data
-    DATA = SimpleNamespace(
+    OUTPUT_DATA = SimpleNamespace(
         ### output column names and data types, same as SKIMMING-FRANCESCO
-        OUTPUT_COLUMNS = {
+        COLUMNS = {
             ### event info
             "run": np.uint32,
             "luminosityBlock": np.uint32,
@@ -55,10 +57,12 @@ SKIMMING_NILS = SimpleNamespace(
             "met_bxm5": np.float32,
         },
     ),
+
+    #######################################
     ### output file format for simulation
-    SIM = SimpleNamespace(
+    OUTPUT_SIM = SimpleNamespace(
         ### output column names and data types, same as SKIMMING-FRANCESCO
-        OUTPUT_COLUMNS = {
+        COLUMNS = {
             ### event info
             "run": np.uint32,
             "luminosityBlock": np.uint32,
@@ -116,9 +120,10 @@ SKIMMING_NILS = SimpleNamespace(
             "genpdgID2": np.float32,
         },
         ### output columns with several values per event
-        OUTPUT_LIST_COLUMNS = {
+        LIST_COLUMNS = {
             "L1MET_pt": np.float32,
         },
     ),
+
 )
 

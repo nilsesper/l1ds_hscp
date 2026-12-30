@@ -6,6 +6,8 @@ import numpy as np
 ###### REKBMTF-CECILE: processing step specific constants
 
 REKBMTF_CECILE = SimpleNamespace(
+
+    #######################################
     ### output file format for data
     OUTPUT_DATA = SimpleNamespace(
         ### output event column names and data types
@@ -82,6 +84,8 @@ REKBMTF_CECILE = SimpleNamespace(
             "phiAtVtx": np.float32,
         },
     ),
+
+    #######################################
     ### output file format for simulation
     OUTPUT_SIM = SimpleNamespace(
         ### output event column names and data types
@@ -143,12 +147,15 @@ REKBMTF_CECILE = SimpleNamespace(
             "phiAtVtx": np.float32,
         },
     ),
+
 )
 
 #######################################################
 ###### REKBMTF-FRANCESCO: processing step specific constants
 
 REKBMTF_FRANCESCO = SimpleNamespace(
+
+    #######################################
     ### output file format for data
     OUTPUT_DATA = SimpleNamespace(
         ### output event column names and data types
@@ -233,6 +240,8 @@ REKBMTF_FRANCESCO = SimpleNamespace(
             "phiAtVtx": np.float32,
         },
     ),
+
+    #######################################
     ### output file format for simulation
     OUTPUT_SIM = SimpleNamespace(
         ### output event column names and data types
@@ -300,4 +309,5 @@ REKBMTF_FRANCESCO = SimpleNamespace(
             "phiAtVtx": np.float32,
         },
     ),
+    
 )

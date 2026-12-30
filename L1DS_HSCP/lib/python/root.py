@@ -9,6 +9,14 @@ import numpy as np
 
 #######################################################
 
+### open root file and return uproot object
+def open_file(*, filepath):
+    path.exists_asfile(filepath=filepath)
+    root_file = uproot.open(filepath)
+    return root_file
+
+#######################################################
+
 # import ROOT
 
 # ### recursively write nested dict into rootfile, using TDirectories
@@ -99,11 +107,4 @@ import numpy as np
 #         console.out(f"done reading from root file")
 #     return output_dictionary
 
-#######################################################
-
-### open root file and return uproot object
-def open_file(*, filepath):
-    path.exists_asfile(filepath=filepath)
-    root_file = uproot.open(filepath)
-    return root_file
 
