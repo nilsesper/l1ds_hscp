@@ -15,6 +15,13 @@ def open_file(*, filepath):
     root_file = uproot.open(filepath)
     return root_file
 
+### write flat dict of arrays into flat tree inside root file
+def write_flat_dict_to_file(*, filepath, dict, tree_name="Events"):
+    filepath = path.exists_as_dir_of_file(filepath=path.expanded(path=filepath))
+    with uproot.recreate(filepath) as root_file:
+        root_file.mktree(tree_name, {name: values.dtype for name, values in dict.items()})
+        root_file[tree_name].extend(dict)
+
 #######################################################
 
 # import ROOT
