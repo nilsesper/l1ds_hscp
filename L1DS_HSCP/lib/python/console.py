@@ -6,7 +6,11 @@ import subprocess
 
 ### print to terminal
 def out(s):
-    rich.print(s)
+    rich.print(f"{s}")
+
+### print to terminal (indented, like "info2")
+def out2(s):
+    rich.print(f"    {s}")
 
 ### raise exception in terminal, the program is stopped
 def error(s):
