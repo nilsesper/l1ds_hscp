@@ -6,7 +6,7 @@ header "$(relative_script_path)"
 
 ################################################
 ###### names of the directories to rename, every "-" is replaced by "_"
-STEPS="SIMULATION-CECILE DATASET-COLLECTION-NILS REKBMTF-FRANCESCO REKBMTF-CECILE REKBMTF-ANALYSIS-NILS SKIMMING-FRANCESCO SKIMMING-NILS CATEGORIZATION-FRANCESCO COMBINE-FRANCESCO"
+STEPS="SIMULATION_CECILE DATASET_COLLECTION_NILS REKBMTF_FRANCESCO REKBMTF_CECILE REKBMTF_ANALYSIS_NILS SKIMMING_FRANCESCO SKIMMING_NILS CATEGORIZATION_FRANCESCO COMBINE_FRANCESCO"
 
 ################################################
 ###### only start if everything is committed, so that everything can be undone
@@ -24,7 +24,7 @@ for OLD in ${STEPS}; do
     ### rename the directory
     git mv "${OLD}" "${NEW}"
 
-    ### rename the files which have the step in their name, e.g. create_REKBMTF-FRANCESCO_CMSSW.sh
+    ### rename the files which have the step in their name, e.g. create_REKBMTF_FRANCESCO_CMSSW.sh
     for FILE in $(git ls-files "*${OLD}*"); do
         info2 "rename file ${FILE}"
         git mv "${FILE}" "${FILE//${OLD}/${NEW}}"
