@@ -2,50 +2,33 @@
 set -Eeuo pipefail
 source "${BASE_DIR:?source env.sh first}/lib/bash/init.sh"
 enable_error_trap
-SCRIPT_DIR="$(script_dir)"
 WORKING_DIR="$(pwd)"
 header "$(relative_script_path)"
 
 ################################################
 ###### some hardcoded definitions
 PROCESSING_STEP="REKBMTF-FRANCESCO"
-
-################################################
-info "Run REKBMTF step on local file"
+CMSSW_CONFIG_FILE="${BASE_DIR}/${PROCESSING_STEP}/cmssw_config/kbmtFlatTableProducerSimulation_noKCorr_cfg.py"
 
 ################################################
 ###### command line argument handling
-### define and check argument syntax of this script
-N_ARGUMENTS=2
-ARGUMENT_DESCRIPTION="<INPUT_FILE> <OUTPUT_FILE>"
-if [ "$#" -ne $N_ARGUMENTS ]; then
-    error "Usage: $0 ${ARGUMENT_DESCRIPTION}"
-    error "Error: expected ${N_ARGUMENTS} arguments, got $#"
-    exit 1
-fi
-### extract argument information
+require_args 2 "<INPUT_FILE> <OUTPUT_FILE>" "$@"
 INPUT_FILE="$(realpath -e -- "$1")"
 OUTPUT_FILE="$(realpath -m -- "$2")"
-### print file paths
-info2 "Input file:  ${INPUT_FILE}"
-info2 "Output file: ${OUTPUT_FILE}"
+info2 "Input file:   ${INPUT_FILE}"
+info2 "Output file:  ${OUTPUT_FILE}"
+info2 "CMSSW config: ${CMSSW_CONFIG_FILE}"
 
 ################################################
 ###### go to proper directory and prepare environment
-info "Go to proper execution directory and prepare environment"
-cd "${BASE_DIR}/../CMSSW"
-cd "${PROCESSING_STEP}/"
-cd "${REKBMTF_FRANCESCO_CMSSW}/src/"
-info2 "Initializing CMSSW environment"
+cd "${BASE_DIR}/../CMSSW/${PROCESSING_STEP}/${REKBMTF_FRANCESCO_CMSSW}/src/"
 cmsenv
 cd L1TriggerScouting/Utilities/python
-info2 "Execution directory: $(realpath .)"
 
 ################################################
-###### run the file
-info "Run the executable on the input file"
-CMSSW_CONFIG_FILE="${BASE_DIR}/REKBMTF-FRANCESCO/cmssw_config/kbmtFlatTableProducerSimulation_noKCorr_cfg.py"
-cmsRun ${CMSSW_CONFIG_FILE} inputFiles=file:${INPUT_FILE} outputFile=file:${OUTPUT_FILE}
+###### run reKBMTF
+info "Run the reKBMTF on simulation"
+cmsRun "${CMSSW_CONFIG_FILE}" inputFiles="file:${INPUT_FILE}" outputFile="file:${OUTPUT_FILE}"
 
 ################################################
 ###### go back to the initial working directory, to not break anything

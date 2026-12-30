@@ -32,9 +32,22 @@ info2 "Use proper additional git repository from Francesco"
 git clone -b hscp https://github.com/FrancescoLR02/L1ScoutingAnalysis_HSCP.git L1ScoutingAnalysisRDataFrame
 
 ################################################
+###### do some small modifications, as Francesco has hardcoded some paths
+info2 "Load the C++ helpers from this copy, instead of Francesco's EOS"
+sed -i "s|/eos/user/f/flarover/HSCP_2025/HSCPanalysis/CMSSW_15_0_10/src|$(pwd)|g" \
+    L1ScoutingAnalysisRDataFrame/NtupleAnalyzer/scripts/ModFinalSelection_Slow{Data,NoFilter}.py
+
+################################################
 ###### compile CMSSW once
 info "Compile the CMSSW instance once"
 scram b -j 8
+
+################################################
+###### compile the C++ script from Francesco's repo
+info "Compile the duplicate removal"
+cd L1ScoutingAnalysisRDataFrame/NtupleAnalyzer/scripts
+./Make.sh RemoveDuplicate.cc
+[ -x RemoveDuplicate.exe ] # Make.sh gives no error code if the compilation fails
 
 ################################################
 ###### go back to the initial working directory, to not break anything
