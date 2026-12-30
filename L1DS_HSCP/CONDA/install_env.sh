@@ -29,6 +29,7 @@ unset PYTHONPATH
 /usr/bin/conda env create -p "${ENV_DIR}" -f "${INPUT_FILE}"
 
 ################################################
-info "Done. To use it, set in lib/constants.env:"
+info "Done"
+info "[!] To use it, overwrite the conda environment directory in lib/constants_common.py:"
 info2 "CONDA_ENV_DIR=\"${ENV_DIR}\""
 footer
