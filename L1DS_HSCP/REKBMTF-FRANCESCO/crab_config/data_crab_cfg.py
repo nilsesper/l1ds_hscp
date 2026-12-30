@@ -27,3 +27,6 @@ config.Site.storageSite = "++++CRAB_STORAGE_SITE++++"
 
 config.JobType.numCores = 1
 #config.JobType.maxMemoryMB = 2000
+
+# only run at sites that hold the data (no overflow to nearby T2s)
+config.Debug.extraJDL = ["My.CMS_ALLOW_OVERFLOW=False"]
