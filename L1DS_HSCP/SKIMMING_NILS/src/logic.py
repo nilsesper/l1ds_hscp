@@ -4,6 +4,7 @@ import awkward as ak
 import numba as nb
 
 #######################################################
+#######################################################
 ###### logic for selection and calculation of higher-level quantities
 
 ####################################
@@ -52,4 +53,67 @@ def get_stationspread(track):
         stationspread += digit[i_stub] * stub_stations[i_stub]
     
     return stationspread
+
+
+#######################################################
+#######################################################
+###### event loop with output passed as reference
+# output: numpy array with one row per event, and all output columns -> passed as reference, the function is writing into it
+# returns: number of selected events
+@nb.njit
+def skim_events(events, tracks, output):
+    n_selected = 0
+
+    ### loop over each event, i.e. each bunch crossing where the KBMTF algorithm has run
+    for i_event in range(len(events)):
+        event = events[i_event]
+        event_tracks = tracks[i_event]
+
+        ### find the best track: largest bx spread, then most stubs, then largest pt (in full GeV)
+        i_best = -1
+        # the track tuple used here for ranking is (bx_spread, nstub, pt)
+        best = (-1, -1, -1)
+        # loop over each track and iteratively find the best one
+        for i_track in range(len(event_tracks)):
+            track = event_tracks[i_track]
+            # determine first bx and bxspread
+            firstbx, bxspread = get_firstbx_bxspread(track=track)
+            # tuple comparison works lexicographical, i.e. considering the elements in order. if the first elements are equal, compare the next one, etc.
+            # therefore, it reproduces the original skimming logic in c++ from cecile, because we use the track tuple (bx_spread, nstub, pt)
+            current = (int(bxspread), int(track.nStub), int(track.pt))
+            if current > best:
+                i_best = i_track
+                best = current
+
+        ### only keep events, where the best track has stubs in more than one bx
+        if i_best == -1 or best[0] == 0:
+            continue
+
+        # *** if the program arrived here, the event should be kept ***
+
+        ### collect all relevant information
+        track1 = event_tracks[i_best]
+        firstbx1, bxspread1 = get_firstbx_bxspread(track=track1)
+        stationspread1 = get_stationspread(track=track1)
+
+        ### fill the output object row -> output object is passed to the function as reference, the function is writing into it
+        row = output[n_selected]
+        # general event info
+        row.run = event.run
+        row.luminosityBlock = event.luminosityBlock
+        row.orbitNumber = event.orbitNumber
+        row.bunchCrossing = event.bunchCrossing
+        # first (best) track
+        row.idx1 = i_best
+        row.firstbx1 = firstbx1
+        row.bxspread1 = bxspread1
+        row.stationspread1 = stationspread1
+        row.nstub1 = track1.nStub
+        row.pt1 = track1.pt
+        row.eta1 = track1.eta
+        # second (second-best) track
+
+        # keep track of selected events in order to reduce the output data object to the correct size later, for now it has to be fixed size because of the numba implementation
+        n_selected += 1
+    return n_selected
 

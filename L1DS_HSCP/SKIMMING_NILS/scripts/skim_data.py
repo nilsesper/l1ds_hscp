@@ -7,8 +7,9 @@ from lib.python import constants
 _relative_script_path = path.relative_script_path(scriptfile=__file__)
 console.header(relative_script_path=_relative_script_path)
 
-from REKBMTF_FRANCESCO.constants import REKBMTF_FRANCESCO
-from SKIMMING_NILS.constants import SKIMMING_NILS
+from REKBMTF_FRANCESCO.src.constants import REKBMTF_FRANCESCO
+from SKIMMING_NILS.src.constants import SKIMMING_NILS
+import SKIMMING_NILS.src.logic as skimming_logic
 
 import awkward as ak
 import numpy as np
@@ -32,79 +33,18 @@ data_type = "data"
 
 ###### determine the input and output file format / column names
 if data_type == "data":
-    input_format = constants.REKBMTF_FRANCESCO.OUTPUT_DATA
-    output_cols = constants.SKIMMING_NILS.OUTPUT_DATA.COLUMNS
+    input_format = REKBMTF_FRANCESCO.OUTPUT_DATA
+    output_cols = SKIMMING_NILS.OUTPUT_DATA.COLUMNS
 elif data_type == "sim":
-    input_format = constants.REKBMTF_FRANCESCO.OUTPUT_SIM
-    output_cols = constants.SKIMMING_NILS.OUTPUT_SIM.COLUMNS
+    input_format = REKBMTF_FRANCESCO.OUTPUT_SIM
+    output_cols = SKIMMING_NILS.OUTPUT_SIM.COLUMNS
 
-#######################################################
-###### loop over all events, and write the selected ones into output
-# output: numpy array with one row per event, and all output columns -> passed as reference, the function is writing into it
-# returns: number of selected events
-@nb.njit
-def loop_events(events, tracks, output):
-    n_selected = 0
-
-    ### loop over each event, i.e. each bunch crossing where the KBMTF algorithm has run
-    for i_event in range(len(events)):
-        event = events[i_event]
-        event_tracks = tracks[i_event]
-
-        ### find the best track: largest bx spread, then most stubs, then largest pt (in full GeV)
-        i_best = -1
-        # the track tuple used here for ranking is (bx_spread, nstub, pt)
-        best = (-1, -1, -1)
-        # loop over each track and iteratively find the best one
-        for i_track in range(len(event_tracks)):
-            track = event_tracks[i_track]
-            # determine first bx and bxspread
-            firstbx, bxspread = get_firstbx_bxspread(track=track)
-            # tuple comparison works lexicographical, i.e. considering the elements in order. if the first elements are equal, compare the next one, etc.
-            # therefore, it reproduces the original skimming logic in c++ from cecile, because we use the track tuple (bx_spread, nstub, pt)
-            current = (int(bxspread), int(track.nStub), int(track.pt))
-            if current > best:
-                i_best = i_track
-                best = current
-
-        ### only keep events, where the best track has stubs in more than one bx
-        if i_best == -1 or best[0] == 0:
-            continue
-
-        # *** if the program arrived here, the event should be kept ***
-
-        ### collect all relevant information
-        track1 = event_tracks[i_best]
-        firstbx1, bxspread1 = get_firstbx_bxspread(track=track1)
-        stationspread1 = get_stationspread(track=track1)
-
-        ### fill the output object row -> output object is passed to the function as reference, the function is writing into it
-        row = output[n_selected]
-        # general event info
-        row.run = event.run
-        row.luminosityBlock = event.luminosityBlock
-        row.orbitNumber = event.orbitNumber
-        row.bunchCrossing = event.bunchCrossing
-        # first (best) track
-        row.idx1 = i_best
-        row.firstbx1 = firstbx1
-        row.bxspread1 = bxspread1
-        row.stationspread1 = stationspread1
-        row.nstub1 = track1.nStub
-        row.pt1 = track1.pt
-        row.eta1 = track1.eta
-        # second (second-best) track
-
-        # keep track of selected events in order to reduce the output data object to the correct size later, for now it has to be fixed size because of the numba implementation
-        n_selected += 1
-    return n_selected
-
-### skim one chunk of events
-def skim(*, events, tracks, output_cols):
+###### process one chunk of events, and write the selected events into output, and reduce the output size to the number of filled events
+def process_chunk(*, events, tracks, output_cols):
     ### prepare empty output
     output = np.zeros(len(events), dtype=list(output_cols.items()))
     ### loop over events, use numba for fast event-looping
-    n_selected = loop_events(events, tracks, output)
+    n_selected = skimming_logic.skim_events(events, tracks, output)
     ### collect output
     output = output[:n_selected].copy()  # drop the unused rows, to save memory
     skimmed = {name: output[name] for name in output_cols}
@@ -139,7 +79,7 @@ for chunk in input_tree.iterate(input_cols, step_size=args.chunk_size, library="
     n_chunk_events = len(chunk_events['run'])
     console.out2(f"processing events {n_chunk_events_cumulative}-{n_chunk_events_cumulative + n_chunk_events}")
     ### process chunk events
-    chunk_output = skim(events=chunk_events, tracks=chunk_tracks, output_cols=output_cols)
+    chunk_output = process_chunk(events=chunk_events, tracks=chunk_tracks, output_cols=output_cols)
     ### temporarily store chunk output
     chunks_output.append(chunk_output)
     ### keep track of the already processed events
