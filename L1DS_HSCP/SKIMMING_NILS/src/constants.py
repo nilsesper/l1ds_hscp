@@ -9,6 +9,9 @@ class SKIMMING_NILS:
     #######################################
     ### constants used in the analysis code
 
+    ### internal default index, if no object can be addressed with the index
+    INTERNAL_DEFAULT_INDEX = 99
+
     ### minimum angular distance (delta R = sqrt{phi**2 + eta**2}) between first and second selected track in the skimming logic
     DELTA_R_MIN_TRACKS = 0.1
 

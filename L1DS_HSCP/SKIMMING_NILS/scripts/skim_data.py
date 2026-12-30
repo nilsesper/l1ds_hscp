@@ -9,11 +9,10 @@ console.header(relative_script_path=_relative_script_path)
 
 from REKBMTF_FRANCESCO.src.constants import REKBMTF_FRANCESCO
 from SKIMMING_NILS.src.constants import SKIMMING_NILS
-import SKIMMING_NILS.src.logic as skimming_logic
+import SKIMMING_NILS.src.skimmer as skimmer
 
 import awkward as ak
 import numpy as np
-import numba as nb
 
 #######################################################
 
@@ -47,9 +46,9 @@ def process_chunk(*, events, tracks, output_cols):
         output[name] = default
     ### loop over events, use numba for fast event-looping
     if data_type == "data":
-        n_selected = skimming_logic.skim_events_data(events=events, tracks=tracks, output=output)
+        n_selected = skimmer.skim_events_data(events=events, tracks=tracks, output=output)
     elif data_type == "sim":
-        n_selected = skimming_logic.skim_events_sim(events=events, tracks=tracks, output=output)
+        n_selected = skimmer.skim_events_sim(events=events, tracks=tracks, output=output)
     ### collect output
     output = output[:n_selected].copy()  # drop the unused rows, to save memory
     skimmed = {name: output[name] for name in output_cols}
