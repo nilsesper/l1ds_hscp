@@ -1,7 +1,7 @@
 
-# `L1DS_HSCP/CONDA/`: Python CONDA environment
+## `L1DS_HSCP/CONDA/`: Python CONDA environment
 
-## Install CONDA environment
+### Install CONDA environment
 - Make sure that you have CONDA installed. You can check this by typing `conda`, and checking if you get an error.
 - Install the environment based on the specification in the `.yaml` file, and specify the location where it should be installed:
     ```

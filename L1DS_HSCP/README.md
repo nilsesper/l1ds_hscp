@@ -1,5 +1,5 @@
 
-# `L1DS_HSCP/`
+## `L1DS_HSCP/`
 This is the base directory of the analysis code framework.
 
 - The analysis is divided in several processing steps
@@ -22,9 +22,12 @@ This is the base directory of the analysis code framework.
 *: Not ready yet
 
 ### Once when installing
-- Set up the [`CONDA/`](CONDA/) environment (specific installation script is included in the CONDA subdirectory)
-- Initialize and compile the CMSSW instances (specific installation scripts are included in the processing steps above, in the subdirectories `[PROCESSING_STEP]/cmssw_setup/`)
+- Set up the [`CONDA/`](CONDA/) environment (installation instructions are included in the CONDA directory)
+- Initialize and compile the CMSSW instances (installation scripts are included in the processing steps above, in the subdirectories `[PROCESSING_STEP]/cmssw_setup/create_*_CMSSW.sh`)
 
 ### In each new terminal
-- Source the environment with `source env.sh`, before running anything
+- Source the environment before running anything with
+    ```
+    source env.sh
+    ```
 

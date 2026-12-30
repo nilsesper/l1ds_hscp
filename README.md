@@ -1,5 +1,5 @@
 
-# l1ds_hscp
+## l1ds_hscp
 This repository contains the codebase for the analysis framework of the Compact Muon Solenoid (CMS) Level-1 Data Scouting (L1DS) analysis in search for Heavy Stable Charged Particles (HSCPs) for Run-3.  
 It is based on the work of [Cecile Caillol](https://github.com/cecilecaillol) which was published as [EXO-25-010](https://cds.cern.ch/record/2953564/files/document.pdf), and later [Francesco La Rovere](https://github.com/FrancescoLR02), and others.  
 

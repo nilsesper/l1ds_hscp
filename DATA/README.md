@@ -1,2 +1,2 @@
-# `DATA/`: DATA files from the analysis
+## `DATA/`: DATA files from the analysis
 

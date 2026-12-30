@@ -1,6 +1,6 @@
-# REKBMTF step
+## REKBMTF step
 
-## For DATA file
+### For DATA file
 
 CMSSW directory: `cd CMSSW_15_0_10/src/`
 
@@ -76,7 +76,7 @@ Output data:
 What actually happens:
 - ...
 
-## For SIMULATION file
+### For SIMULATION file
 
 CMSSW directory: `cd CMSSW_15_0_10/src/`
 

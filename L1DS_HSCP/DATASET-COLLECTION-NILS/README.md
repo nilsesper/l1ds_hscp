@@ -1,4 +1,4 @@
-# `L1DS_HSCP/DATASET-COLLECTION/`: CMS dataset collection utilities
+## `L1DS_HSCP/DATASET-COLLECTION-NILS/`: CMS dataset collection utilities
 
 ### Show datasets
 - Query the names of all L1 Scouting datasets from CMS DBS with:
