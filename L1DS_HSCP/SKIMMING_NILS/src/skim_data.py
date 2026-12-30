@@ -7,6 +7,9 @@ from lib.python import constants
 _relative_script_path = path.relative_script_path(scriptfile=__file__)
 console.header(relative_script_path=_relative_script_path)
 
+from REKBMTF_FRANCESCO.constants import REKBMTF_FRANCESCO
+from SKIMMING_NILS.constants import SKIMMING_NILS
+
 import awkward as ak
 import numpy as np
 import numba as nb
