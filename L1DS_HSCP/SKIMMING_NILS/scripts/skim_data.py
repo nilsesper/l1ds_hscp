@@ -44,7 +44,10 @@ def process_chunk(*, events, tracks, output_cols):
     ### prepare empty output
     output = np.zeros(len(events), dtype=list(output_cols.items()))
     ### loop over events, use numba for fast event-looping
-    n_selected = skimming_logic.skim_events(events, tracks, output)
+    if data_type == "data":
+        n_selected = skimming_logic.skim_events_data(events=events, tracks=tracks, output=output)
+    elif data_type == "sim":
+        n_selected = skimming_logic.skim_events_sim(events=events, tracks=tracks, output=output)
     ### collect output
     output = output[:n_selected].copy()  # drop the unused rows, to save memory
     skimmed = {name: output[name] for name in output_cols}
@@ -91,6 +94,10 @@ console.out(f"collecting the output")
 output = {name: np.concatenate([chunk_output[name] for chunk_output in chunks_output]) for name in output_cols}
 n_output_events = len(output['run'])
 console.out(f"{n_output_events} events after processing")
+
+###### store output root file
+console.out(f"writing to file {output_filepath}")
+root.write_flat_dict_to_file(filepath=output_filepath, dict=output)
 
 #######################################################
 

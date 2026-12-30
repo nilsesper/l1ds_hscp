@@ -7,6 +7,12 @@ import numpy as np
 class SKIMMING_NILS:
 
     #######################################
+    ### constants used in the analysis code
+
+    ### minimum angular distance (delta R = sqrt{phi**2 + eta**2}) between first and second selected track in the skimming logic
+    DELTA_R_MIN_TRACKS = 0.1
+
+    #######################################
     ### output file format for data
     class OUTPUT_DATA:
         ### output column names and data types, same as SKIMMING_FRANCESCO
@@ -33,6 +39,7 @@ class SKIMMING_NILS:
             "recobeta1": np.float32,
             "dxy1": np.float32,
             "hwK1": np.float32,
+            "isL1MuMatched1": np.bool_,
             ### second track
             "idx2": np.int32,           # index of the track in the event, 99 = no such track
             "bxspread2": np.int32,
@@ -47,6 +54,7 @@ class SKIMMING_NILS:
             "recobeta2": np.float32,
             "dxy2": np.float32,
             "hwK2": np.float32,
+            "isL1MuMatched2": np.bool_,
             ### met in the bx of the first stub of track 1, and in the 5 bxs before
             "met_bx0": np.float32,
             "met_bxm1": np.float32,
@@ -81,7 +89,7 @@ class SKIMMING_NILS:
             "charge1": np.int16,
             "recobeta1": np.float32,
             "dxy1": np.float64,
-            "HwK1": np.float64,         # written with a capital H, different from data
+            "hwK1": np.float64,
             "isL1MuMatched1": np.bool_,
             ### generated particle that is closest to the first track
             "genbeta1": np.float32,
@@ -105,7 +113,7 @@ class SKIMMING_NILS:
             "charge2": np.int16,
             "recobeta2": np.float32,
             "dxy2": np.float64,
-            "HwK2": np.float64,         # written with a capital H, different from data
+            "hwK2": np.float64,
             "isL1MuMatched2": np.bool_,
             ### generated particle that is closest to the second track
             "genbeta2": np.float32,
