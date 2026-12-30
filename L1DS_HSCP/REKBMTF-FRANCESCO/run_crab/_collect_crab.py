@@ -61,7 +61,7 @@ for i_group, group in enumerate(groups):
 
     command_str = f""
     command_str += f"source /cvmfs/cms.cern.ch/cmsset_default.sh \n"
-    command_str += f"cd {base_path}/../CMSSW/{PROCESSING_STEP}/{constants.REKBMTF_FRANCESCO_CMSSW}/src \n"
+    command_str += f"cd {base_path}/../CMSSW/{PROCESSING_STEP}/{constants.common.REKBMTF_FRANCESCO_CMSSW}/src \n"
     command_str += f"cmsenv \n"
     command_str += f"hadd -ff {merged_filepath} @{filelist_filepath} \n"
     _, _ = console.command(command=command_str, copy_env=False, live=True)

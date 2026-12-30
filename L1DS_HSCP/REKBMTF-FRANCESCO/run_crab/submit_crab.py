@@ -32,7 +32,7 @@ cmssw_config_template_filepath = path.expanded(path=path.join(paths=[base_path, 
 CRAB_CONFIG_FILE_TEMPLATE = "data_crab_cfg.py"
 crab_config_template_filepath = path.expanded(path=path.join(paths=[base_path, PROCESSING_STEP, "crab_config", CRAB_CONFIG_FILE_TEMPLATE]))
 
-crab_base_path = path.expanded(path=path.join(paths=[base_path, "..", constants.CRAB_BASE_DIR]))
+crab_base_path = path.expanded(path=path.join(paths=[base_path, "..", constants.common.CRAB_BASE_DIR]))
 
 crab_storage_site = "T3_CH_CERNBOX"
 crab_output_basepath = None
@@ -106,7 +106,7 @@ file.write_yaml(filepath=input_config_backup_filepath, data=classes.to_dict(obje
 ### prepare command sequence
 command_str = f""
 command_str += f"source /cvmfs/cms.cern.ch/cmsset_default.sh \n"
-command_str += f"cd {base_path}/../CMSSW/{PROCESSING_STEP}/{constants.REKBMTF_FRANCESCO_CMSSW}/src \n"
+command_str += f"cd {base_path}/../CMSSW/{PROCESSING_STEP}/{constants.common.REKBMTF_FRANCESCO_CMSSW}/src \n"
 command_str += f"cmsenv \n"
 command_str += f"cd {submission_path} \n"
 if dry_run:
