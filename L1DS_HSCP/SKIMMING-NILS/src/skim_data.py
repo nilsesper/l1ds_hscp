@@ -1,6 +1,7 @@
 from lib.python import console
 from lib.python import path
 from lib.python import arguments
+from lib.python import root
 _relative_script_path = path.relative_script_path(scriptfile=__file__)
 console.header(relative_script_path=_relative_script_path)
 
@@ -18,6 +19,8 @@ output_filepath = path.exists_as_dir_of_file(filepath=path.expanded(path=args.ou
 
 #######################################################
 
+input_file = root.open_file(filepath=input_filepath)
+input_tree = input_file["Events"]
 
 
 #######################################################
