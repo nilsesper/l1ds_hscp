@@ -9,6 +9,7 @@ import numba as nb
 
 ### numba can not use classes, therefore copy the value into a normal variable
 _DELTA_R_MIN_TRACKS = SKIMMING_NILS.DELTA_R_MIN_TRACKS
+_INTERNAL_DEFAULT_INDEX = 99
 
 #######################################################
 ###### logic for selection and calculation of higher-level quantities
@@ -72,7 +73,7 @@ def get_delta_r(track_a, track_b):
 ###### find the best track in the event: largest bx spread, then most stubs, then largest pt (in full GeV)
 @nb.njit
 def find_best_track(tracks):
-    i_best = 99
+    i_best = _INTERNAL_DEFAULT_INDEX
     # the track tuple used here for ranking is (bx_spread, nstub, pt)
     best = (-1, -1, -1)
     # loop over each track and iteratively find the best one
@@ -91,28 +92,30 @@ def find_best_track(tracks):
     return i_best, best_bxspread, best_nstub, best_pt
 
 ###### find the second best track in the event: same ranking as for the best track, but only consider tracks with delta R > 0.1 to the best track
-# i_best: index of the best track, has to exist (not 99)
+# i_best: index of the best track, has to exist (not _INTERNAL_DEFAULT_INDEX)
 @nb.njit
 def find_second_best_track(tracks, i_best):
-    best_track = tracks[i_best]
-    i_second_best = 99
+    i_second_best = _INTERNAL_DEFAULT_INDEX
     # the track tuple used here for ranking is (bx_spread, nstub, pt)
     second_best = (-1, -1, -1)
-    # loop over each track and iteratively find the second best one
-    for i_track in range(len(tracks)):
-        track = tracks[i_track]
-        # skip best track (first and second best track must never be similar, no matter the delta R cut specified below)
-        if i_track == i_best:
-            continue
-        # skip tracks which are too close to the best track
-        delta_r_to_best = get_delta_r(track, best_track)
-        if delta_r_to_best <= _DELTA_R_MIN_TRACKS:
-            continue
-        firstbx, bxspread = get_firstbx_bxspread(track=track)
-        current = (int(bxspread), int(track.nStub), int(track.pt))
-        if current > second_best:
-            i_second_best = i_track
-            second_best = current
+    # only loop if first track was found
+    if i_best != _INTERNAL_DEFAULT_INDEX:
+        best_track = tracks[i_best]
+        # loop over each track and iteratively find the second best one
+        for i_track in range(len(tracks)):
+            track = tracks[i_track]
+            # skip best track (first and second best track must never be similar, no matter the delta R cut specified below)
+            if i_track == i_best:
+                continue
+            # skip tracks which are too close to the best track
+            delta_r_to_best = get_delta_r(track, best_track)
+            if delta_r_to_best <= _DELTA_R_MIN_TRACKS:
+                continue
+            firstbx, bxspread = get_firstbx_bxspread(track=track)
+            current = (int(bxspread), int(track.nStub), int(track.pt))
+            if current > second_best:
+                i_second_best = i_track
+                second_best = current
     second_best_bxspread, second_best_nstub, second_best_pt = second_best
     return i_second_best, second_best_bxspread, second_best_nstub, second_best_pt
 
@@ -140,14 +143,14 @@ def skim_events_data(events, tracks, output):
         i_second_best, second_best_bxspread, second_best_nstub, second_best_pt = find_second_best_track(event_tracks, i_best)
 
         ###### apply implicit cuts here
-        ### only keep events with at least one track
-        if i_best == 99:
-            continue
-        ### only keep events with tracks over at least 2 bxs
-        if best_bxspread == 0:
-            continue
+        # ### only keep events with at least one track
+        # if i_best == _INTERNAL_DEFAULT_INDEX:
+        #     continue
+        # ### only keep events with tracks over at least 2 bxs
+        # if best_bxspread == 0:
+        #     continue
 
-        # *** if the program arrived here, the event should be kept ***
+        # *** if the program arrived here, the event should be kept in the output ***
 
         ###### fill the output object row -> output object is passed to the function as reference, the function is writing into it
         row = output[n_selected]
@@ -162,41 +165,28 @@ def skim_events_data(events, tracks, output):
         row.is_colliding = False
         row.is_earlier_colliding = False
 
-        ### first (best) track
-        track1 = event_tracks[i_best]
-        firstbx1, bxspread1 = get_firstbx_bxspread(track=track1)
-        stationspread1 = get_stationspread(track=track1)
-        row.idx1 = i_best
-        row.firstbx1 = firstbx1
-        row.bxspread1 = bxspread1
-        row.stationspread1 = stationspread1
-        row.nstub1 = track1.nStub
-        row.pt1 = track1.pt
-        row.eta1 = track1.eta
-        row.phi1 = track1.phi
-        row.qual1 = track1.hwQual
-        row.charge1 = track1.hwCharge
-        row.recobeta1 = track1.beta
-        row.dxy1 = track1.hwDXY
-        row.hwK1 = track1.hwK
-        row.isL1MuMatched1 = False
+        ### first (best) track if available, else the default values stay
+        if i_best != _INTERNAL_DEFAULT_INDEX:
+            track1 = event_tracks[i_best]
+            firstbx1, bxspread1 = get_firstbx_bxspread(track=track1)
+            stationspread1 = get_stationspread(track=track1)
+            row.idx1 = i_best
+            row.firstbx1 = firstbx1
+            row.bxspread1 = bxspread1
+            row.stationspread1 = stationspread1
+            row.nstub1 = track1.nStub
+            row.pt1 = track1.pt
+            row.eta1 = track1.eta
+            row.phi1 = track1.phi
+            row.qual1 = track1.hwQual
+            row.charge1 = track1.hwCharge
+            row.recobeta1 = track1.beta
+            row.dxy1 = track1.hwDXY
+            row.hwK1 = track1.hwK
+            row.isL1MuMatched1 = False
 
-        ### second (second-best) track if available, else use default values
-        if i_second_best == 99:
-            row.idx2 = i_second_best
-            row.firstbx2 = -10
-            row.bxspread2 = -1
-            row.stationspread2 = -1
-            row.nstub2 = -99
-            row.pt2 = -99
-            row.eta2 = -99
-            row.phi2 = -99
-            row.qual2 = -99
-            row.charge2 = -99
-            row.recobeta2 = -99
-            row.dxy2 = -99
-            row.hwK2 = -99
-        else:
+        ### second (second-best) track if available, else the default values stay
+        if i_second_best != _INTERNAL_DEFAULT_INDEX:
             track2 = event_tracks[i_second_best]
             firstbx2, bxspread2 = get_firstbx_bxspread(track=track2)
             stationspread2 = get_stationspread(track=track2)

@@ -41,8 +41,10 @@ elif data_type == "sim":
 
 ###### process one chunk of events, and write the selected events into output, and reduce the output size to the number of filled events
 def process_chunk(*, events, tracks, output_cols):
-    ### prepare empty output
-    output = np.zeros(len(events), dtype=list(output_cols.items()))
+    ### prepare output, one row per event, all columns filled with their default values
+    output = np.empty(len(events), dtype=[(name, dtype) for name, (dtype, default) in output_cols.items()])
+    for name, (dtype, default) in output_cols.items():
+        output[name] = default
     ### loop over events, use numba for fast event-looping
     if data_type == "data":
         n_selected = skimming_logic.skim_events_data(events=events, tracks=tracks, output=output)
