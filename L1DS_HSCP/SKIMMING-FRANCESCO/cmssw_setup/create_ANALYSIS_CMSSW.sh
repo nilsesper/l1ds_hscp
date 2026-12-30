@@ -31,7 +31,7 @@ cmsrel "${CMSSW_VERSION}"
 cd "${CMSSW_VERSION}/src/"
 cmsenv
 git cms-init
-info2 "Use proper additional git repository from Cecile / Francesco"
+info2 "Use proper additional git repository from Francesco"
 git clone -b hscp https://github.com/FrancescoLR02/L1ScoutingAnalysis_HSCP.git L1ScoutingAnalysisRDataFrame
 
 ################################################
