@@ -22,10 +22,10 @@ cd "${PROCESSING_STEP}/"
 
 ################################################
 ###### prepare CMSSW instance and use proper checkout
-info "Preparing CMSSW instance of version ${CMSSW_VERSION}"
+info "Preparing CMSSW instance of version ${REKBMTF_FRANCESCO_CMSSW}"
 info2 "Initialize the CMSSW instance"
-cmsrel "${CMSSW_VERSION}"
-cd "${CMSSW_VERSION}/src/"
+cmsrel "${REKBMTF_FRANCESCO_CMSSW}"
+cd "${REKBMTF_FRANCESCO_CMSSW}/src/"
 cmsenv
 git cms-init
 info2 "Use proper CMSSW git checkout from Francesco"

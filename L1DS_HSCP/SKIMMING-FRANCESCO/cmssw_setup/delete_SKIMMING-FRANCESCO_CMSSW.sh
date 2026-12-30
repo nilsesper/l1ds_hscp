@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-source "$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")/../lib/bash/init.sh"
+source "${BASE_DIR:?source env.sh first}/lib/bash/init.sh"
 enable_error_trap
 SCRIPT_DIR="$(script_dir)"
 WORKING_DIR="$(pwd)"
@@ -8,17 +8,16 @@ header "$(relative_script_path)"
 
 ################################################
 ###### some hardcoded definitions
-### CMSSW folder subdir name
-CMSSW_SUBDIR_NAME="ANALYSIS"
+PROCESSING_STEP="SKIMMING-FRANCESCO"
 
 ################################################
-info "Start removing the ${CMSSW_SUBDIR_NAME} CMSSW environment"
+info "Start removing the ${PROCESSING_STEP} CMSSW environment"
 
 ################################################
 ###### go to CMSSW/ folder, and create subdir
-info "Removing subdirectory ${CMSSW_SUBDIR_NAME}/ in CMSSW/ folder"
-cd "${SCRIPT_DIR}/../CMSSW"
-rm -rf "${CMSSW_SUBDIR_NAME}"
+info "Removing subdirectory ${PROCESSING_STEP}/ in CMSSW/ folder"
+cd "${BASE_DIR}/../CMSSW"
+rm -rf "${PROCESSING_STEP}"
 
 ################################################
 ###### go back to the initial working directory, to not break anything
