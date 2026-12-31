@@ -28,8 +28,17 @@ CMSSW_BASE_DIR="CMSSW"
 ### name of data storage base path "DATA" (wrt "../L1DS_HSCP")
 DATA_BASE_DIR="DATA"
 
-### names of all processing steps, separated by spaces (no spaces inside a name)
-PROCESSING_STEPS="SIMULATION_CECILE DATASET_COLLECTION_NILS REKBMTF_FRANCESCO REKBMTF_CECILE SKIMMING_FRANCESCO SKIMMING_NILS CATEGORIZATION_FRANCESCO COMBINE_FRANCESCO"
+### names of all processing steps, one per line (no spaces inside a name)
+PROCESSING_STEPS="""
+    SIMULATION_CECILE
+    DATASET_COLLECTION_NILS
+    REKBMTF_FRANCESCO
+    REKBMTF_CECILE
+    SKIMMING_FRANCESCO
+    SKIMMING_NILS
+    CATEGORIZATION_FRANCESCO
+    COMBINE_FRANCESCO
+"""
 
 ### cmssw version of different processing steps
 REKBMTF_FRANCESCO_CMSSW="CMSSW_15_0_10"
