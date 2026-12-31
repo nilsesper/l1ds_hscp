@@ -165,16 +165,14 @@ for first_run, last_run in run_ranges:
     n_lumis_parts += n_lumis_part
     console.out(f"  runs {first_run}-{last_run}: {n_lumis_part} lumisections, {n_jobs_part} jobs")
 
-###### print entries for input_cfg.yaml, e.g. /L1ScoutingSelection/Run2025G-v1/L1SCOUT -> ScoutingSelection_2025G
+###### print entries for the main config file (below "tasks:")
 primary, processed = args.dataset.split("/")[1:3]
 label = f"{re.sub('^L1', '', primary)}_{re.sub('^Run', '', processed).split('-')[0]}"
 print()
-print(f'# data_type: "data"')
-print(f'# input_das_name: "{args.dataset}"')
-print(f'# input_lumi_mask: "{args.lumi_mask}"')
 for first_run, last_run in run_ranges:
-    print(f'# data_label: "{label}_{first_run}-{last_run}"')
-    print(f'# input_run_range: "{first_run}-{last_run}"')
+    print(f'  - data_label: "{label}_{first_run}_{last_run}"')
+    print(f'    input_das_name: "{args.dataset}"')
+    print(f'    input_run_range: "{first_run}-{last_run}"')
 print()
 if args.minutes != 480:
     console.out(f"set config.Data.unitsPerJob = {args.minutes} in data_crab_cfg.py, otherwise crab uses 480")
