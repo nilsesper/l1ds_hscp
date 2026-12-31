@@ -1,6 +1,8 @@
 
 from lib.python import console
 
+import re
+
 #######################################################
 
 ### replace multiple specific substrings in file if possible with the specified replacements
@@ -15,4 +17,8 @@ def replace_multiple(*, content, replacements, verbose=1):
     if verbose >= 1:
         console.out(f"replaced {counter} substrings")
     return new_content, counter
+
+### remove the invisible color codes of the terminal from a string, and the \r at the end of the lines
+def remove_colors(*, content):
+    return re.sub(r"\x1b\[[0-9;]*m", "", content).replace("\r", "")
 

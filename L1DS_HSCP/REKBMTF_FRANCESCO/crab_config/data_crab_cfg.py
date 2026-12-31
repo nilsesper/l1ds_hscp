@@ -26,7 +26,10 @@ config.Data.publication = False
 config.Site.storageSite = "++++CRAB_STORAGE_SITE++++"
 
 config.JobType.numCores = 1
-#config.JobType.maxMemoryMB = 2000
+# config.JobType.maxMemoryMB = 2000
 
 # only run at sites that hold the data (no overflow to nearby T2s)
 config.Debug.extraJDL = ["My.CMS_ALLOW_OVERFLOW=False"]
+
+# storage problems at IFCA: 98% of the jobs could not open their input file (30 dec 2026, 2025E)
+config.Site.blacklist = ["T2_ES_IFCA"]

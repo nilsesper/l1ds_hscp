@@ -6,6 +6,7 @@ from lib.python import arguments
 from lib.python import constants
 from lib.python import timestamp
 from lib.python import classes
+from lib.python import bash
 _relative_script_path = path.relative_script_path(scriptfile=__file__)
 console.header(relative_script_path=_relative_script_path)
 timestamp_str = timestamp.current_str()
@@ -47,7 +48,7 @@ command_str += f"cmsenv \n"
 command_str += f"cd {crab_run_path} \n"
 command_str += f"crab {args.command} {crab_dir_option} \n"
 ### run command sequence
-_, _ = console.command(command=command_str, copy_env=False, live=True)
+_, _ = bash.run(command=command_str, copy_env=False, live=True)
 
 #######################################################
 

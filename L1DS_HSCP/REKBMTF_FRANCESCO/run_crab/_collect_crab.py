@@ -3,6 +3,7 @@ from lib.python import path
 from lib.python import file
 from lib.python import arguments
 from lib.python import constants
+from lib.python import bash
 _relative_script_path = path.relative_script_path(scriptfile=__file__)
 console.header(relative_script_path=_relative_script_path)
 base_path = path.base_path()
@@ -64,7 +65,7 @@ for i_group, group in enumerate(groups):
     command_str += f"cd {base_path}/../CMSSW/{PROCESSING_STEP}/{constants.COMMON.REKBMTF_FRANCESCO_CMSSW}/src \n"
     command_str += f"cmsenv \n"
     command_str += f"hadd -ff {merged_filepath} @{filelist_filepath} \n"
-    _, _ = console.command(command=command_str, copy_env=False, live=True)
+    _, _ = bash.run(command=command_str, copy_env=False, live=True)
 
     count_before, count_after = count(group), count([merged_filepath])
     console.out(f"merged {len(group)} files: orbits, events = {count_after}")

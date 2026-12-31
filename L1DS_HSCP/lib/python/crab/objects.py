@@ -20,3 +20,30 @@ class Task:
     submission_path: str    # absolute path of the submission directory
     dry_run: bool           # True if the task was only tested, and not submitted
 
+### number of jobs in each state, as shown by "crab status --long"
+@dataclasses.dataclass(kw_only=True, frozen=True)
+class JobCounts:
+    unsubmitted: int = 0
+    idle: int = 0
+    running: int = 0
+    transferring: int = 0
+    finished: int = 0
+    failed: int = 0         # finally failed
+    toRetry: int = 0        # failed, but crab tries again automatically
+    held: int = 0
+    killed: int = 0
+    rescheduled: int = 0    # only main jobs: finally failed, the lost lumisections are processed again by tail jobs
+
+    ### number of jobs in all states together
+    def total(self):
+        return sum(dataclasses.astuple(self))
+
+### status of one crab task, as shown by "crab status --long"
+@dataclasses.dataclass(kw_only=True, frozen=True)
+class TaskStatus:
+    server: str             # status on the crab server, e.g. "SUBMITTED"
+    scheduler: str          # status on the scheduler, e.g. "RUNNING". [!] can be "FAILED" although jobs are still running
+    failure_message: str    # failure message from the crab server, empty if there is none
+    main_jobs: JobCounts
+    tail_jobs: JobCounts
+

@@ -2,6 +2,7 @@
 from lib.python import console
 from lib.python import path
 from lib.python import strings
+from lib.python import bash
 
 import yaml
 
@@ -37,7 +38,7 @@ def copy(*, source, target, verbose=1):
     path.exists_asdir(path=path.dir_of_file(filepath=target))
     if verbose >= 1:
         console.out(f"copying file from {source} to {target}")
-    return console.command(command=f'cp {source} {target}\n')
+    return bash.run(command=f'cp {source} {target}\n')
 
 ### replace wildcards in text file
 def replace_wildcards(*, filepath, wildcards, verbose=1):
