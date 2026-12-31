@@ -292,6 +292,7 @@ def _wait_until_stopped(*, task):
 ### kill the given tasks, and mark them as killed in their task config file
 def kill_tasks(*, tasks):
     ### first send all kill requests, crab needs some time to process them
+    console.out("sending all kill requests")
     for task in tasks:
         status = get_status_of_task(task=task)
         if status.server in constants.CRAB.STOPPED_STATES or status.server.endswith("on command KILL"):
@@ -299,6 +300,7 @@ def kill_tasks(*, tasks):
         else:
             run_command_for_task(task=task, command="kill")
     ### then wait for the confirmation, only mark the task as killed if it really is
+    console.out("waiting for confirmation of the kill requests")
     for task in tasks:
         _wait_until_stopped(task=task)
         save_task(task=dataclasses.replace(task, killed=True))
