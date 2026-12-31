@@ -98,7 +98,7 @@ crab_config_wildcards = {
 file.replace_wildcards(filepath=crab_config_filepath, wildcards=crab_config_wildcards)
 
 ###### prepare input config backup (which is stored to be able to reconstruct what data was submitted)
-input_config_backup_filename = f"input_cfg.yaml"
+input_config_backup_filename = constants.CRAB.TASK_CONFIG_FILENAME
 input_config_backup_filepath = path.join(paths=[submission_path, input_config_backup_filename])
 file.write_yaml(filepath=input_config_backup_filepath, data=classes.to_dict(object=input_config))
 
