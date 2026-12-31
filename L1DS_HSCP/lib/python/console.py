@@ -96,9 +96,9 @@ def table(*, columns, rows):
     rich.print(rich_table)
 
 ### ask a yes/no question in the terminal
-# returns: True only if the user types "yes"
+# returns: True only if the user types "y"
 def confirm(*, question):
-    received_yes = input(f"{question} [yes/no]: ").strip() == "yes"
+    received_yes = input(f"{question} [y/n]: ").strip() == "yes"
     return received_yes
 
 

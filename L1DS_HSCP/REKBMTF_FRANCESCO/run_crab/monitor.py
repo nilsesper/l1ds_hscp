@@ -20,6 +20,10 @@ PROCESSING_STEP = checks.check_valid_processing_step(processing_step="REKBMTF_FR
 tasks = crab_logic.find_tasks(processing_step=PROCESSING_STEP)
 console.out(f"found {len(tasks)} crab tasks")
 
+###### ignore killed tasks
+tasks = [task for task in tasks if not task.killed]
+console.out(f"{len(tasks)} of them are not killed")
+
 ###### only select the tasks of the given main config
 if args.input is not None:
     task_inputs = crab_logic.load_task_inputs(filepath=args.input)

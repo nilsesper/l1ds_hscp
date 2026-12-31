@@ -13,3 +13,10 @@ class CRAB:
     EOS_USER_PATHS = ["/eos/user/n/nesper/", "/eos/home-n/nesper/"]
     STORE_USER_PATH = "/store/user/nesper/"
 
+    ### states on the crab server in which no job can run (anymore), so there is nothing to kill
+    STOPPED_STATES = ["KILLED", "SUBMITFAILED"]
+    
+    ### after sending a kill request: ask for the status every X seconds, and give up after N tries
+    KILL_WAIT_SECONDS = 30
+    KILL_WAIT_TRIES = 20
+

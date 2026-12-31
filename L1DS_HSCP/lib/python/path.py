@@ -5,6 +5,7 @@ from lib.python import constants
 import re
 import os
 import pathlib
+import shutil
 
 #######################################################
 
@@ -61,4 +62,8 @@ def dir_of_file(*, filepath):
 ### create directory at given path (includes missing parent folders)
 def create_directory(*, path):
     return os.makedirs(path)
+
+### delete directory at given path, including everything inside
+def delete_directory(*, path):
+    shutil.rmtree(exists_asdir(path=path))
 

@@ -14,6 +14,7 @@ import lib.python.crab.objects as crab_objects
 import glob
 import re
 import dataclasses
+import time
 
 #######################################################
 
@@ -73,6 +74,8 @@ def _is_overlapping(*, task_a, task_b):
 ### compare the main config with the existing tasks, stops with an error if something does not fit together
 # returns: list of TaskInput which are not submitted yet
 def find_new_task_inputs(*, task_inputs, tasks_existing):
+    ### killed tasks do not count, their data can be submitted again
+    tasks_existing = [task for task in tasks_existing if not task.killed]
     new_task_inputs = []
     for task_input in task_inputs:
         ### same label exists already: all input data has to be the same, then there is nothing to do
@@ -89,6 +92,10 @@ def find_new_task_inputs(*, task_inputs, tasks_existing):
                 console.error(f"{task_input.data_label} and {other.data_label} would process (partially) the same data")
         new_task_inputs.append(task_input)
     return new_task_inputs
+
+### write the task config file into the submission directory (overwrites an existing one)
+def save_task(*, task):
+    file.write_yaml(filepath=path.join(paths=[task.submission_path, constants.CRAB.TASK_CONFIG_FILENAME]), data=dataclasses.asdict(task))
 
 ### submit one new task to crab
 # cmssw_template, crab_template: paths of the config files with wildcards, they are copied to the submission directory
@@ -135,7 +142,7 @@ def submit_task(*, task_input, processing_step, cmssw_template, crab_template):
     bash.run(command=command_str, copy_env=False, live=True)
 
     ###### write the task config file last, so that it only exists if the submission worked
-    file.write_yaml(filepath=path.join(paths=[submission_path, constants.CRAB.TASK_CONFIG_FILENAME]), data=dataclasses.asdict(task))
+    save_task(task=task)
     return task
 
 ### run a crab command (e.g. "status", "report", "kill") for one existing task
@@ -208,5 +215,29 @@ def print_status_table_of_tasks(*, tasks):
             status.failure_message,
         ])
     console.table(columns=columns, rows=rows)
+
+### wait until crab confirms that no job of the task can run anymore, stops with an error if this takes too long
+def _wait_until_stopped(*, task):
+    for i_try in range(constants.CRAB.KILL_WAIT_TRIES):
+        status = get_status_of_task(task=task)
+        console.out(f"{task.submission_name}: {status.server}")
+        if status.server in constants.CRAB.STOPPED_STATES:
+            return
+        time.sleep(constants.CRAB.KILL_WAIT_SECONDS)
+    console.error(f"{task.submission_name} is still not killed, run the script again later")
+
+### kill the given tasks, and mark them as killed in their task config file
+def kill_tasks(*, tasks):
+    ### first send all kill requests, crab needs some time to process them
+    for task in tasks:
+        status = get_status_of_task(task=task)
+        if status.server in constants.CRAB.STOPPED_STATES or status.server.endswith("on command KILL"):
+            console.out(f"{task.submission_name}: no kill request needed, status is {status.server}")
+        else:
+            run_command_for_task(task=task, command="kill")
+    ### then wait for the confirmation, only mark the task as killed if it really is
+    for task in tasks:
+        _wait_until_stopped(task=task)
+        save_task(task=dataclasses.replace(task, killed=True))
 
 

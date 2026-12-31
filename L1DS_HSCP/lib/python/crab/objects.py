@@ -21,6 +21,7 @@ class Task(TaskInput):
     processing_step: str    # e.g. "REKBMTF_FRANCESCO"
     submission_name: str    # name of the submission directory
     submission_path: str    # absolute path of the submission directory
+    killed: bool = False    # True = killed with kill.py, the task is ignored from then on
 
 ### number of jobs in each state, as shown by "crab status --long"
 @dataclasses.dataclass(kw_only=True, frozen=True)
