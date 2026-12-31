@@ -34,6 +34,18 @@ def find_tasks(*, processing_step):
         tasks.append(task)
     return tasks
 
+### load the main config file, which contains the input data of all crab tasks
+# the entries in "common" are the same for all tasks, the entries in "tasks" are different for each task
+# returns: list of TaskInput
+def load_task_inputs(*, filepath):
+    config = file.load_yaml(filepath=filepath)
+    task_inputs = [crab_objects.TaskInput(**config["common"], **entry) for entry in config["tasks"]]
+    ### the label identifies a task, therefore it must be unique
+    labels = [task_input.data_label for task_input in task_inputs]
+    if len(set(labels)) != len(labels):
+        console.error(f"the same data_label is used more than once in {filepath}")
+    return task_inputs
+
 ### run a crab command (e.g. "status", "report", "kill") for one existing task
 # live: True = print the output of crab directly to the terminal, False = only return it
 # returns: output of crab as string (empty if live=True)

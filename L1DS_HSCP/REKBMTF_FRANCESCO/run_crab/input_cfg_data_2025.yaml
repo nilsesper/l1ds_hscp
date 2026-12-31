@@ -1,0 +1,15 @@
+
+### same for all tasks
+common:
+  data_type: "data"
+  input_lumi_mask: "https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Golden.json"
+
+### one entry for each crab task
+tasks:
+  - data_label: "ScoutingSelection_2025E_395971-396121"
+    input_das_name: "/L1ScoutingSelection/Run2025E-v1/L1SCOUT"
+    input_run_range: "395971-396121"
+  - data_label: "ScoutingSelection_2025E_396122-396272"
+    input_das_name: "/L1ScoutingSelection/Run2025E-v1/L1SCOUT"
+    input_run_range: "396122-396272"
+
