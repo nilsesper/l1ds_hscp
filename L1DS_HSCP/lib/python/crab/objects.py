@@ -47,6 +47,7 @@ class TaskStatus:
     server: str             # status on the crab server, e.g. "SUBMITTED"
     scheduler: str          # status on the scheduler, e.g. "RUNNING". [!] can be "FAILED" although jobs are still running
     failure_message: str    # failure message from the crab server, empty if there is none
+    warnings: list[str]     # all warnings from crab, e.g. about skipped blocks
     main_jobs: JobCounts
     tail_jobs: JobCounts
 

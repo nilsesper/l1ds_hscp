@@ -37,6 +37,15 @@ def find_tasks(*, processing_step):
         tasks.append(task)
     return tasks
 
+### find the one task which belongs to a submission directory, stops with an error if there is none
+# returns: Task
+def find_task(*, processing_step, submission_path):
+    submission_path = path.expanded(path=submission_path)
+    for task in find_tasks(processing_step=processing_step):
+        if task.submission_path == submission_path:
+            return task
+    console.error(f"no crab task found in {submission_path}")
+
 ### select only the tasks which are in the main config, i.e. have the same label
 # returns: list of Task
 def select_tasks(*, tasks, task_inputs):
@@ -158,11 +167,25 @@ def run_command_for_task(*, task, command, live=True, verbose=1):
     _, output = bash.run(command=command_str, copy_env=False, live=live, verbose=verbose)
     return output
 
+### run a crab command which does not belong to one submission directory, e.g. "tasks --days=30"
+def run_command_without_task(*, processing_step, command):
+    command_str = cmssw.setup_command(processing_step=processing_step)
+    command_str += f"cd {base_path(processing_step=processing_step)} \n"
+    command_str += f"crab {command} \n"
+    bash.run(command=command_str, copy_env=False, live=True)
+
 ### return the text after a title in the output of crab, e.g. title = "Status on the CRAB server" -> "SUBMITTED"
 # returns: empty string if the title is not in the output
 def _find_text(*, output, title):
     match = re.search(rf"{title}:\s*(.+)", output)
     return match.group(1).strip() if match else ""
+
+### return all warnings in the output of crab
+# a warning starts with "Warning:", further lines of the same warning are indented with 4 tabs
+# returns: list of strings, each warning in one line
+def _find_warnings(*, output):
+    warnings = re.findall(r"^Warning:(.+(?:\n\t\t\t\t.+)*)", output, re.MULTILINE)
+    return [" ".join(warning.split()) for warning in warnings]
 
 ### return the number of jobs in each state from the output of crab, title = "Main jobs status" or "Tail jobs status"
 # the output looks like this, and ends with an empty line:
@@ -191,6 +214,7 @@ def get_status_of_task(*, task):
         server=_find_text(output=output, title="Status on the CRAB server"),
         scheduler=_find_text(output=output, title="Status on the scheduler"),
         failure_message=failure_message,
+        warnings=_find_warnings(output=output),
         main_jobs=_find_job_counts(output=output, title="Main jobs status"),
         tail_jobs=_find_job_counts(output=output, title="Tail jobs status"),
     )
@@ -199,8 +223,9 @@ def get_status_of_task(*, task):
 def print_status_table_of_tasks(*, tasks):
     columns = ["task", "server", "scheduler", "main finished", "main lost", "tail finished", "running", "failed", "message"]
     rows = []
+    warnings = []
     for i_task, task in enumerate(tasks):
-        console.out(f"ask for status {i_task+1} / {len(tasks)}: {task.data_label}")
+        console.out2(f"ask for status {i_task+1} / {len(tasks)}: {task.data_label}")
         status = get_status_of_task(task=task)
         main, tail = status.main_jobs, status.tail_jobs
         rows.append([
@@ -214,13 +239,18 @@ def print_status_table_of_tasks(*, tasks):
             main.failed + tail.failed,
             status.failure_message,
         ])
+        for warning in status.warnings:
+            warnings.append(f"warning for {task.data_label}: {warning}")
+    console.table(columns=columns, rows=rows)
+    for warning in warnings:
+        console.out(warning)
     console.table(columns=columns, rows=rows)
 
 ### wait until crab confirms that no job of the task can run anymore, stops with an error if this takes too long
 def _wait_until_stopped(*, task):
     for i_try in range(constants.CRAB.KILL_WAIT_TRIES):
         status = get_status_of_task(task=task)
-        console.out(f"{task.submission_name}: {status.server}")
+        console.out2(f"{task.submission_name}: {status.server}")
         if status.server in constants.CRAB.STOPPED_STATES:
             return
         time.sleep(constants.CRAB.KILL_WAIT_SECONDS)
@@ -232,7 +262,7 @@ def kill_tasks(*, tasks):
     for task in tasks:
         status = get_status_of_task(task=task)
         if status.server in constants.CRAB.STOPPED_STATES or status.server.endswith("on command KILL"):
-            console.out(f"{task.submission_name}: no kill request needed, status is {status.server}")
+            console.out2(f"{task.submission_name}: no kill request needed, status is {status.server}")
         else:
             run_command_for_task(task=task, command="kill")
     ### then wait for the confirmation, only mark the task as killed if it really is
