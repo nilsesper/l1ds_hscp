@@ -28,8 +28,7 @@ if args.input is not None:
     task_inputs = crab_logic.load_task_inputs(filepath=args.input)
     tasks = crab_logic.select_tasks(tasks=tasks, task_inputs=task_inputs)
 else:
-    submission_path = path.expanded(path=args.submission)
-    tasks = [task for task in tasks if task.submission_path == submission_path]
+    tasks = [crab_logic.find_task(processing_step=PROCESSING_STEP, submission_path=args.submission)]
 ### already killed tasks can only be deleted, not killed again
 if not args.delete:
     tasks = [task for task in tasks if not task.killed]
