@@ -1,5 +1,6 @@
 
 import rich
+import rich.table
 import sys
 import os
 
