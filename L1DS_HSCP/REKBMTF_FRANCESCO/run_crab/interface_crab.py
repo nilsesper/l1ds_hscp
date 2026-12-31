@@ -27,7 +27,7 @@ if args.submission is not None:
 PROCESSING_STEP = "REKBMTF_FRANCESCO"
 
 if args.submission is not None:
-    input_config_filepath = path.join(paths=[submission_path, "input_cfg.yaml"])
+    input_config_filepath = path.join(paths=[submission_path, constants.CRAB.TASK_CONFIG_FILENAME])
     input_config_dict = file.load_yaml(filepath=input_config_filepath)
     input_config = classes.from_dict(dict=input_config_dict)
     crab_run_path = path.join(paths=[submission_path, f"crab_{input_config.submission_name}"])
