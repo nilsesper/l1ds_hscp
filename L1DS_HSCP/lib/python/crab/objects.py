@@ -21,7 +21,6 @@ class Task(TaskInput):
     processing_step: str    # e.g. "REKBMTF_FRANCESCO"
     submission_name: str    # name of the submission directory
     submission_path: str    # absolute path of the submission directory
-    dry_run: bool           # True if the task was only tested, and not submitted
 
 ### number of jobs in each state, as shown by "crab status --long"
 @dataclasses.dataclass(kw_only=True, frozen=True)

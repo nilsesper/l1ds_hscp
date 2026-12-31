@@ -58,7 +58,7 @@ def base_path():
 def dir_of_file(*, filepath):
     return os.path.dirname(expanded(path=filepath))
 
-### create directory at given path
+### create directory at given path (includes missing parent folders)
 def create_directory(*, path):
-    return os.mkdir(path)
+    return os.makedirs(path)
 

@@ -17,7 +17,7 @@ PROCESSING_STEP = "REKBMTF_FRANCESCO"
 
 tasks = crab_logic.find_tasks(processing_step=PROCESSING_STEP)
 console.out(f"found {len(tasks)} crab tasks")
-crab_logic.print_status_table(tasks=tasks)
+crab_logic.print_status_table_of_tasksq(tasks=tasks)
 
 #######################################################
 

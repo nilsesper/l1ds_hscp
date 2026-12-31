@@ -6,11 +6,13 @@ from lib.python import console
 from lib.python import cmssw
 from lib.python import strings
 from lib.python import bash
+from lib.python import timestamp
 
 import lib.python.crab.objects as crab_objects
 
 import glob
 import re
+import dataclasses
 
 #######################################################
 
@@ -46,10 +48,94 @@ def load_task_inputs(*, filepath):
         console.error(f"the same data_label is used more than once in {filepath}")
     return task_inputs
 
+### return the first and last run of a run range, e.g. "395971-396121" -> (395971, 396121), empty string = all runs
+def _first_last_run(*, run_range):
+    if run_range == "":
+        return 0, float("inf")
+    if not re.fullmatch(r"\d+-\d+", run_range):
+        console.error(f"run range {run_range} is not valid, it has to look like 395971-396121")
+    first_run, last_run = run_range.split("-")
+    return int(first_run), int(last_run)
+
+### check if two tasks would process the same data, i.e. same dataset and overlapping run ranges
+def _is_overlapping(*, task_a, task_b):
+    first_a, last_a = _first_last_run(run_range=task_a.input_run_range)
+    first_b, last_b = _first_last_run(run_range=task_b.input_run_range)
+    is_overlapping = (task_a.input_das_name == task_b.input_das_name) and (first_a <= last_b) and (first_b <= last_a)
+    return is_overlapping
+
+### compare the main config with the existing tasks, stops with an error if something does not fit together
+# returns: list of TaskInput which are not submitted yet
+def find_new_task_inputs(*, task_inputs, tasks_existing):
+    new_task_inputs = []
+    for task_input in task_inputs:
+        ### same label exists already: all input data has to be the same, then there is nothing to do
+        same_label = [task for task in tasks_existing if task.data_label == task_input.data_label]
+        for task in same_label:
+            for name, value in dataclasses.asdict(task_input).items():
+                if getattr(task, name) != value:
+                    console.error(f"{task_input.data_label}: {name} is {value} in the main config, but {getattr(task, name)} in {task.submission_path}")
+        if len(same_label) > 0:
+            continue
+        ### new label: must not process the same data as an existing task, or as another new task
+        for other in tasks_existing + new_task_inputs:
+            if _is_overlapping(task_a=task_input, task_b=other):
+                console.error(f"{task_input.data_label} and {other.data_label} would process the same data")
+        new_task_inputs.append(task_input)
+    return new_task_inputs
+
+### submit one new task to crab
+# cmssw_template, crab_template: paths of the config files with wildcards, they are copied to the submission directory
+# returns: Task
+def submit_task(*, task_input, processing_step, cmssw_template, crab_template):
+    ###### define the new task
+    submission_name = f"{task_input.data_type}_{task_input.data_label}_{timestamp.current_str()}"
+    submission_path = path.join(paths=[base_path(processing_step=processing_step), submission_name])
+    task = crab_objects.Task(
+        **dataclasses.asdict(task_input),
+        processing_step=processing_step,
+        submission_name=submission_name,
+        submission_path=submission_path,
+    )
+
+    ###### create the submission directory, with a subdirectory for the output of crab
+    output_path = path.join(paths=[submission_path, "crab_output"])
+    path.create_directory(path=output_path)
+    ### crab needs /store/user/... instead of /eos/...
+    output_store_path = output_path
+    for eos_user_path in constants.CRAB.EOS_USER_PATHS:
+        output_store_path = output_store_path.replace(eos_user_path, constants.CRAB.STORE_USER_PATH)
+
+    ###### copy the config files, and fill the wildcards
+    cmssw_config_filepath = path.join(paths=[submission_path, "cmssw_cfg.py"])
+    file.copy(source=cmssw_template, target=cmssw_config_filepath)
+    crab_config_filepath = path.join(paths=[submission_path, "crab_cfg.py"])
+    file.copy(source=crab_template, target=crab_config_filepath)
+    file.replace_wildcards(filepath=crab_config_filepath, wildcards={
+        "++++CRAB_REQUESTNAME++++": submission_name,
+        "++++CRAB_WORKAREA++++": submission_path,
+        "++++CMSSW_CONFIGFILE++++": cmssw_config_filepath,
+        "++++INPUT_DAS_NAME++++": task_input.input_das_name,
+        "++++INPUT_LUMI_MASK++++": task_input.input_lumi_mask,
+        "++++INPUT_RUN_RANGE++++": task_input.input_run_range,
+        "++++CRAB_OUTPUT_DIR++++": output_store_path,
+        "++++CRAB_STORAGE_SITE++++": constants.CRAB.STORAGE_SITE,
+    })
+
+    ###### submit to crab
+    command_str = cmssw.setup_command(processing_step=processing_step)
+    command_str += f"cd {submission_path} \n"
+    command_str += f"crab submit -c {crab_config_filepath} \n"
+    bash.run(command=command_str, copy_env=False, live=True)
+
+    ###### write the task config file last, so that it only exists if the submission worked
+    file.write_yaml(filepath=path.join(paths=[submission_path, constants.CRAB.TASK_CONFIG_FILENAME]), data=dataclasses.asdict(task))
+    return task
+
 ### run a crab command (e.g. "status", "report", "kill") for one existing task
 # live: True = print the output of crab directly to the terminal, False = only return it
 # returns: output of crab as string (empty if live=True)
-def run_command(*, task, command, live=True, verbose=1):
+def run_command_for_task(*, task, command, live=True, verbose=1):
     ### directory which was created by crab itself during the submission
     crab_project_path = path.join(paths=[task.submission_path, f"crab_{task.submission_name}"])
     ### prepare and run command sequence, crab needs the cmssw environment
@@ -81,8 +167,8 @@ def _find_job_counts(*, output, title):
 
 ### ask crab for the status of one task
 # returns: TaskStatus
-def get_status(*, task):
-    output = run_command(task=task, command="status --long", live=False, verbose=0)
+def get_status_of_task(*, task):
+    output = run_command_for_task(task=task, command="status --long", live=False, verbose=0)
     output = strings.remove_colors(content=output)
     ### if the splitting failed, the actual reason is one line below the failure message
     failure_message = _find_text(output=output, title="Splitting failed with")
@@ -97,12 +183,12 @@ def get_status(*, task):
     )
 
 ### ask crab for the status of all given tasks, and print it as table with one line per task
-def print_status_table(*, tasks):
+def print_status_table_of_tasks(*, tasks):
     columns = ["task", "server", "scheduler", "main finished", "main lost", "tail finished", "running", "failed", "message"]
     rows = []
     for i_task, task in enumerate(tasks):
         console.out(f"ask for status {i_task+1} / {len(tasks)}: {task.data_label}")
-        status = get_status(task=task)
+        status = get_status_of_task(task=task)
         main, tail = status.main_jobs, status.tail_jobs
         rows.append([
             task.data_label,
