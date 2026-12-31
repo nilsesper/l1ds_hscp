@@ -14,6 +14,9 @@ CONDA_ENV_DIR="/eos/user/n/nesper/conda/envs/nils-v1"
 ### minimum time the voms proxy must be valid, if less it is renewed and a password is asked (hours:minutes)
 VOMS_MIN_VALID="48:00"
 
+### timestamp format: yyyymmdd_hhmmss
+TIMESTAMP_FORMAT_STRING = "%Y%m%d_%H%M%S"
+
 ### name of repository code "L1DS_HSCP"
 CODE_BASE_DIR="L1DS_HSCP"
 ### name of crab submission base path "CRAB" (wrt "../L1DS_HSCP")
