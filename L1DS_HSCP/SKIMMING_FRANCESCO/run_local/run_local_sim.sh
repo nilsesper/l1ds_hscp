@@ -8,6 +8,7 @@ header "$(relative_script_path)"
 ################################################
 ###### some hardcoded definitions
 PROCESSING_STEP="SKIMMING_FRANCESCO"
+check_valid_processing_step "${PROCESSING_STEP}"
 
 ################################################
 ###### command line argument handling

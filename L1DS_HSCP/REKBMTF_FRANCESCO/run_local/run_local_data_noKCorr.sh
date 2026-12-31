@@ -8,6 +8,7 @@ header "$(relative_script_path)"
 ################################################
 ###### some hardcoded definitions
 PROCESSING_STEP="REKBMTF_FRANCESCO"
+check_valid_processing_step "${PROCESSING_STEP}"
 CMSSW_CONFIG_FILE="${BASE_DIR}/${PROCESSING_STEP}/cmssw_config/kbmtFlatTableProducerSlow_noKCorr_cfg.py"
 
 ################################################
