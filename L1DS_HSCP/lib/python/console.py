@@ -98,7 +98,7 @@ def table(*, columns, rows):
 ### ask a yes/no question in the terminal
 # returns: True only if the user types "y"
 def confirm(*, question):
-    received_yes = input(f"{question} [y/n]: ").strip() == "yes"
+    received_yes = input(f"{question} [y/n]: ").strip() == "y"
     return received_yes
 
 
