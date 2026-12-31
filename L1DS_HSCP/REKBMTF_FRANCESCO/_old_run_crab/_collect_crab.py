@@ -1,4 +1,5 @@
 from lib.python import console
+from lib.python import checks
 from lib.python import path
 from lib.python import file
 from lib.python import arguments
@@ -24,7 +25,7 @@ submission_path = path.exists_asdir(path=path.expanded(path=args.submission))
 
 #######################################################
 
-PROCESSING_STEP = "REKBMTF_FRANCESCO"
+PROCESSING_STEP = checks.check_valid_processing_step(processing_step="REKBMTF_FRANCESCO")
 
 ### count orbits and events in a list of files. unreadable files give an error here
 def count(filepaths):

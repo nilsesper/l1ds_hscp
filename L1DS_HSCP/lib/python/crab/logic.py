@@ -7,6 +7,7 @@ from lib.python import cmssw
 from lib.python import strings
 from lib.python import bash
 from lib.python import timestamp
+from lib.python import checks
 
 import lib.python.crab.objects as crab_objects
 
@@ -18,8 +19,7 @@ import dataclasses
 
 ### return the absolute path of the directory which contains all crab submissions of a processing step ("{REPO_BASEDIR}/CRAB/{processing_step}/")
 def base_path(*, processing_step):
-    if processing_step not in constants.COMMON.PROCESSING_STEPS:
-        console.error(f"processing step {processing_step} is not valid, choose one of {constants.COMMON.PROCESSING_STEPS}")
+    checks.check_valid_processing_step(processing_step=processing_step)
     return path.expanded(path=path.join(paths=[path.base_path(), "..", constants.COMMON.CRAB_BASE_DIR, processing_step]))
 
 ### find all crab submissions of a processing step, i.e. all directories in base_path() which contain a task config file
@@ -35,6 +35,12 @@ def find_tasks(*, processing_step):
             console.error(f"submission path in {config_filepath} is {task.submission_path}, but the file is in {submission_path}")
         tasks.append(task)
     return tasks
+
+### select only the tasks which are in the main config, i.e. have the same label
+# returns: list of Task
+def select_tasks(*, tasks, task_inputs):
+    labels = [task_input.data_label for task_input in task_inputs]
+    return [task for task in tasks if task.data_label in labels]
 
 ### load the main config file, which contains the input data of all crab tasks
 # the entries in "common" are the same for all tasks, the entries in "tasks" are different for each task
@@ -80,7 +86,7 @@ def find_new_task_inputs(*, task_inputs, tasks_existing):
         ### new label: must not process the same data as an existing task, or as another new task
         for other in tasks_existing + new_task_inputs:
             if _is_overlapping(task_a=task_input, task_b=other):
-                console.error(f"{task_input.data_label} and {other.data_label} would process the same data")
+                console.error(f"{task_input.data_label} and {other.data_label} would process (partially) the same data")
         new_task_inputs.append(task_input)
     return new_task_inputs
 

@@ -1,5 +1,6 @@
 
 from lib.python import console
+from lib.python import checks
 from lib.python import path
 from lib.python import file
 from lib.python import arguments
@@ -25,7 +26,7 @@ if args.submission is not None:
 
 #######################################################
 
-PROCESSING_STEP = "REKBMTF_FRANCESCO"
+PROCESSING_STEP = checks.check_valid_processing_step(processing_step="REKBMTF_FRANCESCO")
 
 if args.submission is not None:
     input_config_filepath = path.join(paths=[submission_path, constants.CRAB.TASK_CONFIG_FILENAME])

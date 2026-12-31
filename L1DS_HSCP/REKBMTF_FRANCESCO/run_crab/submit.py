@@ -1,5 +1,6 @@
 
 from lib.python import console
+from lib.python import checks
 from lib.python import path
 from lib.python import arguments
 import lib.python.crab.logic as crab_logic
@@ -14,7 +15,7 @@ args = parser.parse()
 
 #######################################################
 
-PROCESSING_STEP = "REKBMTF_FRANCESCO"
+PROCESSING_STEP = checks.check_valid_processing_step(processing_step="REKBMTF_FRANCESCO")
 CMSSW_TEMPLATE = path.join(paths=[path.base_path(), PROCESSING_STEP, "cmssw_config", "kbmtFlatTableProducerSlow_noKCorr_cfg.py"])
 CRAB_TEMPLATE = path.join(paths=[path.base_path(), PROCESSING_STEP, "crab_config", "data_crab_cfg.py"])
 

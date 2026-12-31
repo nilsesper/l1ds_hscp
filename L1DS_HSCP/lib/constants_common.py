@@ -15,7 +15,7 @@ CONDA_ENV_DIR="/eos/user/n/nesper/conda/envs/nils-v1"
 VOMS_MIN_VALID="48:00"
 
 ### timestamp format: yyyymmdd_hhmmss
-TIMESTAMP_FORMAT_STRING = "%Y%m%d_%H%M%S"
+TIMESTAMP_FORMAT_STRING="%Y%m%d_%H%M%S"
 
 ### name of repository code "L1DS_HSCP"
 CODE_BASE_DIR="L1DS_HSCP"

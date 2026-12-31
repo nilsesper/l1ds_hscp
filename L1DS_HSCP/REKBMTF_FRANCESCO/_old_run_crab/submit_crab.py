@@ -1,5 +1,6 @@
 
 from lib.python import console
+from lib.python import checks
 from lib.python import path
 from lib.python import file
 from lib.python import arguments
@@ -25,7 +26,7 @@ dry_run = (args.dryrun is not None)
 
 #######################################################
 
-PROCESSING_STEP = "REKBMTF_FRANCESCO"
+PROCESSING_STEP = checks.check_valid_processing_step(processing_step="REKBMTF_FRANCESCO")
 
 CMSSW_CONFIG_FILE_TEMPLATE = "kbmtFlatTableProducerSlow_noKCorr_cfg.py"
 cmssw_config_template_filepath = path.expanded(path=path.join(paths=[base_path, PROCESSING_STEP, "cmssw_config", CMSSW_CONFIG_FILE_TEMPLATE]))
