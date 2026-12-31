@@ -36,6 +36,7 @@ class JobCounts:
     held: int = 0
     killed: int = 0
     rescheduled: int = 0    # only main jobs: finally failed, the lost lumisections are processed again by tail jobs
+    no_output: int = 0      # only probe jobs: ended, crab does not show here whether they worked or failed
 
     ### number of jobs in all states together
     def total(self):
@@ -48,6 +49,15 @@ class TaskStatus:
     scheduler: str          # status on the scheduler, e.g. "RUNNING". [!] can be "FAILED" although jobs are still running
     failure_message: str    # failure message from the crab server, empty if there is none
     warnings: list[str]     # all warnings from crab, e.g. about skipped blocks
+    probe_jobs: JobCounts
     main_jobs: JobCounts
     tail_jobs: JobCounts
+    job_states: dict[str, str]  # state of each single job, e.g. {"12": "finished", "1-3": "running"} (12 = main job, 1-3 = tail job)
+
+### output root files of one crab task, compared with the states of the jobs
+@dataclasses.dataclass(kw_only=True, frozen=True)
+class OutputFiles:
+    n_files: int            # number of root files
+    missing: list[str]      # finished jobs without a root file
+    from_failed: list[str]  # failed or rescheduled jobs with a root file. [!] the same data can also be in the files of the tail jobs
 

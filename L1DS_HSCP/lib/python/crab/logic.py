@@ -197,9 +197,22 @@ def _find_job_counts(*, output, title):
         return crab_objects.JobCounts()
     counts = {}
     for state, count in re.findall(r"(\w[\w ]*?)\s+[\d.]+%\s+\(\s*(\d+)/", match.group(1)):
-        state = state.replace("rescheduled as tail jobs", "rescheduled")
+        state = state.replace("rescheduled as tail jobs", "rescheduled").replace("no output", "no_output")
         counts[state] = int(count)
     return crab_objects.JobCounts(**counts)
+
+### return the state of each single job from the job table in the output of crab
+# the table looks like this, and ends with an empty line (0-1 = probe job, 12 = main job, 1-3 = tail job):
+#   Extended Job Status Table:
+#
+#    Job State        Most Recent Site        Runtime  ...
+#     12 finished     T2_CH_CERN              0:40:12  ...
+# returns: dict, e.g. {"12": "finished", "1-3": "running"}
+def _find_job_states(*, output):
+    match = re.search(r"Extended Job Status Table:\s*\n(.+?)(\n\s*\n|$)", output, re.DOTALL)
+    if not match:
+        return {}
+    return dict(re.findall(r"^ *(\d+(?:-\d+)?) +(no output|\w+)", match.group(1), re.MULTILINE))
 
 ### ask crab for the status of one task
 # returns: TaskStatus
@@ -215,36 +228,56 @@ def get_status_of_task(*, task):
         scheduler=_find_text(output=output, title="Status on the scheduler"),
         failure_message=failure_message,
         warnings=_find_warnings(output=output),
+        probe_jobs=_find_job_counts(output=output, title="Probe jobs status"),
         main_jobs=_find_job_counts(output=output, title="Main jobs status"),
         tail_jobs=_find_job_counts(output=output, title="Tail jobs status"),
+        job_states=_find_job_states(output=output),
+    )
+
+### find all output root files of a task, and compare them with the states of the jobs
+# crab stores them as crab_output/[dataset]/[task]/[time]/0000/output_[job].root, files of crashed jobs are in 0000/failed/ and are not counted
+# returns: OutputFiles
+def check_output_files(*, task, status):
+    filepaths = glob.glob(path.join(paths=[task.submission_path, "crab_output", "*", "*", "*", "[0-9]*", "output_*.root"]))
+    jobs_with_file = {re.search(r"output_(.+)\.root$", filepath).group(1) for filepath in filepaths}
+    return crab_objects.OutputFiles(
+        n_files=len(filepaths),
+        missing=[job for job, state in status.job_states.items() if state == "finished" and job not in jobs_with_file],
+        from_failed=[job for job, state in status.job_states.items() if state in ["failed", "rescheduled"] and job in jobs_with_file],
     )
 
 ### ask crab for the status of all given tasks, and print it as table with one line per task
 def print_status_table_of_tasks(*, tasks):
-    columns = ["task", "server", "scheduler", "main finished", "main lost", "tail finished", "running", "failed", "message"]
+    columns = ["task", "server", "scheduler", "probe ended", "main finished", "main lost", "tail finished", "running", "failed", "root files", "message"]
     rows = []
     warnings = []
     for i_task, task in enumerate(tasks):
         console.out2(f"ask for status {i_task+1} / {len(tasks)}: {task.data_label}")
         status = get_status_of_task(task=task)
-        main, tail = status.main_jobs, status.tail_jobs
+        probe, main, tail = status.probe_jobs, status.main_jobs, status.tail_jobs
+        output_files = check_output_files(task=task, status=status)
         rows.append([
             task.data_label,
             status.server,
             status.scheduler,
+            f"{probe.no_output} / {probe.total()}",
             f"{main.finished} / {main.total()}",
             main.rescheduled,
             f"{tail.finished} / {tail.total()}",
-            main.running + tail.running,
+            probe.running + main.running + tail.running,
             main.failed + tail.failed,
+            f"{output_files.n_files} / {main.finished + tail.finished}",
             status.failure_message,
         ])
         for warning in status.warnings:
             warnings.append(f"warning for {task.data_label}: {warning}")
+        if len(output_files.missing) > 0:
+            warnings.append(f"warning for {task.data_label}: {len(output_files.missing)} finished jobs have no root file: {', '.join(output_files.missing[:10])} ...")
+        if len(output_files.from_failed) > 0:
+            warnings.append(f"warning for {task.data_label}: {len(output_files.from_failed)} failed jobs have a root file: {', '.join(output_files.from_failed[:10])} ...")
     console.table(columns=columns, rows=rows)
     for warning in warnings:
         console.out(warning)
-    console.table(columns=columns, rows=rows)
 
 ### wait until crab confirms that no job of the task can run anymore, stops with an error if this takes too long
 def _wait_until_stopped(*, task):
