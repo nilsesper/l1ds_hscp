@@ -21,7 +21,7 @@ def write(*, filepath, data, verbose=1):
 
 ### load from local file
 def load(*, filepath, verbose=1):
-    filepath = path.exists_asfile(filepath=path.expanded(filepath))
+    filepath = path.exists_asfile(filepath=path.expanded(path=filepath))
     if verbose >= 1:
         console.out(f"reading from file {filepath}")
     with open(filepath, "r") as file:
