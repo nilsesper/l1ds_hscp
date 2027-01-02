@@ -24,6 +24,7 @@ class Task(TaskInput):
     submission_path: str    # absolute path of the submission directory
     output_directory: str   # directory of the root files, relative to the paths of the storage
     killed: bool = False    # True = killed with kill.py, the task is ignored from then on
+    git_commit: str = ""    # git commit of the code at the time of the submission, "-dirty" at the end = there were uncommitted changes
 
 ### number of jobs in each state, as shown by "crab status --long"
 @dataclasses.dataclass(kw_only=True, frozen=True)

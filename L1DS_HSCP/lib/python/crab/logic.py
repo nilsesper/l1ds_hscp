@@ -9,6 +9,7 @@ from lib.python import bash
 from lib.python import timestamp
 from lib.python import checks
 from lib.python import storage
+from lib.python import git
 
 import lib.python.crab.objects as crab_objects
 
@@ -124,6 +125,7 @@ def submit_task(*, task_input, processing_step, cmssw_template, crab_template):
         submission_name=submission_name,
         submission_path=submission_path,
         output_directory=output_directory,
+        git_commit=git.current_commit(),
     )
 
     ###### create the submission directory, and the directory for the output root files
