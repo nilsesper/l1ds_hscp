@@ -3,6 +3,7 @@ from lib.python import console
 from lib.python import constants
 from lib.python import path
 from lib.python import bash
+from lib.python import strings
 
 import os
 import re
@@ -45,7 +46,8 @@ def create_directory(*, name, directory):
 ### delete a directory, including everything inside
 def delete_directory(*, name, directory):
     ### protection: never delete a directory which is not deep enough to be the output of one single submission
-    if len(directory.strip("/").split("/")) < 5:
+    min_depth = len(get(name=name).base_directory.split("/")) + 2
+    if len(directory.strip("/").split("/")) < min_depth:
         console.error(f"{directory} is not the output directory of a submission, it is not deleted")
     target = full_path(name=name, directory=directory)
     if is_mounted(name=name):
@@ -66,6 +68,7 @@ def list_files(*, name, directory):
         ### one line of gfal-ls -l looks like this, the first letter is d for directories and - for files:
         # drwxrwxrwx   0 0     0             0 Jul 15 17:55 test_analysis_hscp_l1
         _, output = bash.run(command=f"gfal-ls -l {target}", verbose=0)
+        output = strings.remove_colors(content=output)
         for entry_type, entry in re.findall(r"^([d-])\S+ +\d+ +\S+ +\S+ +\d+ +\S+ +\S+ +\S+ +(\S+)", output, re.MULTILINE):
             if entry_type == "d":
                 files_in_entry = list_files(name=name, directory=path.join(paths=[directory, entry]))

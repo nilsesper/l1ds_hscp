@@ -42,12 +42,7 @@ else:
     if console.confirm(question=f"{action} these {len(tasks)} tasks?"):
         crab_logic.kill_tasks(tasks=[task for task in tasks if not task.killed])
         if args.delete:
-            for task in tasks:
-                output_path = crab_logic.output_path(task=task)
-                console.out(f"deleting {output_path}")
-                path.delete_directory(path=output_path)
-                console.out(f"deleting {task.submission_path}")
-                path.delete_directory(path=task.submission_path)
+            crab_logic.delete_tasks(tasks=tasks)
     else:
         console.out("nothing killed")
 

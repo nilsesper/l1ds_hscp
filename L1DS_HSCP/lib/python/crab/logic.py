@@ -128,7 +128,7 @@ def submit_task(*, task_input, processing_step, cmssw_template, crab_template):
 
     ###### create the submission directory, and the directory for the output root files
     path.create_directory(path=submission_path)
-    path.create_directory(path=output_path(task=task))
+    storage.create_directory(name=task.output_storage, directory=task.output_directory)
 
     ###### copy the config files, and fill the wildcards
     cmssw_config_filepath = path.join(paths=[submission_path, "cmssw_cfg.py"])
@@ -244,10 +244,11 @@ def output_path(*, task):
 # crab stores them in the output directory as [dataset]/[task]/[time]/0000/output_[job].root, files of crashed jobs are in 0000/failed/ and are not counted
 # returns: OutputFiles
 def check_output_files(*, task, status):
-    filepaths = glob.glob(path.join(paths=[output_path(task=task), "*", "*", "*", "[0-9]*", "output_*.root"]))
-    jobs_with_file = {re.search(r"output_(.+)\.root$", filepath).group(1) for filepath in filepaths}
+    filepaths = storage.list_files(name=task.output_storage, directory=task.output_directory)
+    matches = [re.search(r"/\d{4}/output_([\d-]+)\.root$", filepath) for filepath in filepaths]
+    jobs_with_file = {match.group(1) for match in matches if match}
     return crab_objects.OutputFiles(
-        n_files=len(filepaths),
+        n_files=len(jobs_with_file),
         missing=[job for job, state in status.job_states.items() if state == "finished" and job not in jobs_with_file],
         from_failed=[job for job, state in status.job_states.items() if state in ["failed", "rescheduled"] and job in jobs_with_file],
     )
@@ -310,5 +311,14 @@ def kill_tasks(*, tasks):
     for task in tasks:
         _wait_until_stopped(task=task)
         save_task(task=dataclasses.replace(task, killed=True))
+
+### delete all files of the given tasks: the output root files in the storage, and the submission directory
+# [!] only use this for tasks which are killed, otherwise crab still writes new files
+def delete_tasks(*, tasks):
+    for task in tasks:
+        console.out(f"deleting {task.output_directory} in {task.output_storage}")
+        storage.delete_directory(name=task.output_storage, directory=task.output_directory)
+        console.out(f"deleting {task.submission_path}")
+        path.delete_directory(path=task.submission_path)
 
 
