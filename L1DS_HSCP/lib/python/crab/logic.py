@@ -236,10 +236,6 @@ def get_status_of_task(*, task):
         job_states=_find_job_states(output=output),
     )
 
-### return the directory of the output root files of a task on lxplus
-def output_path(*, task):
-    return storage.mounted_path(name=task.output_storage, directory=task.output_directory)
-
 ### find all output root files of a task, and compare them with the states of the jobs
 # crab stores them in the output directory as [dataset]/[task]/[time]/0000/output_[job].root, files of crashed jobs are in 0000/failed/ and are not counted
 # returns: OutputFiles
@@ -255,7 +251,7 @@ def check_output_files(*, task, status):
 
 ### ask crab for the status of all given tasks, and print it as table with one line per task
 def print_status_table_of_tasks(*, tasks):
-    columns = ["task", "server", "scheduler", "probe ended", "main finished", "main lost", "tail finished", "running", "failed", "root files", "message"]
+    columns = ["task", "storage", "server", "scheduler", "probe ended", "main finished", "main lost", "tail finished", "running", "failed", "root files", "message"]
     rows = []
     warnings = []
     for i_task, task in enumerate(tasks):
@@ -265,6 +261,7 @@ def print_status_table_of_tasks(*, tasks):
         output_files = check_output_files(task=task, status=status)
         rows.append([
             task.data_label,
+            task.output_storage,
             status.server,
             status.scheduler,
             f"{probe.no_output} / {probe.total()}",

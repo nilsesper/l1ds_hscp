@@ -37,7 +37,7 @@ if not args.delete:
 if len(tasks) == 0:
     console.out("no tasks found")
 else:
-    console.table(columns=["submission", "already killed"], rows=[[task.submission_name, task.killed] for task in tasks])
+    console.table(columns=["submission", "storage", "already killed"], rows=[[task.submission_name, task.output_storage, task.killed] for task in tasks])
     action = "kill and DELETE (including all root files)" if args.delete else "kill (and keep the files of)"
     if console.confirm(question=f"{action} these {len(tasks)} tasks?"):
         crab_logic.kill_tasks(tasks=[task for task in tasks if not task.killed])

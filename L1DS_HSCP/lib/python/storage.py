@@ -21,10 +21,6 @@ def get(*, name):
 def store_path(*, name, directory):
     return path.join(paths=[get(name=name).store_path, directory])
 
-### return the path of a directory in the storage on lxplus (/eos/...)
-def mounted_path(*, name, directory):
-    return path.join(paths=[get(name=name).mounted_path, directory])
-
 ### True = normal directory on lxplus, False = only reachable with grid commands (gfal-...)
 def is_mounted(*, name):
     return get(name=name).mounted_path != ""

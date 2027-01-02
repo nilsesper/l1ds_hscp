@@ -27,7 +27,7 @@ console.out(f"{len(task_inputs)} tasks in the main config, {len(task_inputs) - l
 
 ###### submit the new tasks, only after the user has confirmed
 if len(new_task_inputs) > 0:
-    console.table(columns=["new task", "dataset", "runs"], rows=[[t.data_label, t.input_das_name, t.input_run_range] for t in new_task_inputs])
+    console.table(columns=["new task", "dataset", "runs", "storage"], rows=[[t.data_label, t.input_das_name, t.input_run_range, t.output_storage] for t in new_task_inputs])
     if console.confirm(question=f"submit these {len(new_task_inputs)} tasks?"):
         for task_input in new_task_inputs:
             crab_logic.submit_task(task_input=task_input, processing_step=PROCESSING_STEP, cmssw_template=CMSSW_TEMPLATE, crab_template=CRAB_TEMPLATE)

@@ -14,6 +14,11 @@ tasks:
     input_run_range: "395971-396121"
     output_storage: "EOS_NESPER"
 
+  - data_label: "ScoutingSelection_2025E_396122_396272"
+    input_das_name: "/L1ScoutingSelection/Run2025E-v1/L1SCOUT"
+    input_run_range: "396122-396272"
+    output_storage: "T2_RWTH_NESPER"
+
   ############# PREPARATION OF FULL SUBMISSION OF ScoutingSelection_2025
 
   # ScoutingSelection_2025A not compatible with lumi mask https://cms-service-dqmdc.web.cern.ch/CAF/certification/Collisions25/Cert_Collisions2025_391658_398903_Golden.json
