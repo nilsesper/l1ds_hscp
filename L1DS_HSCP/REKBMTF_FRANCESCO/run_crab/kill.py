@@ -46,6 +46,8 @@ else:
                 output_path = crab_logic.output_path(task=task)
                 console.out(f"deleting {output_path}")
                 path.delete_directory(path=output_path)
+                console.out(f"deleting {task.submission_path}")
+                path.delete_directory(path=task.submission_path)
     else:
         console.out("nothing killed")
 
