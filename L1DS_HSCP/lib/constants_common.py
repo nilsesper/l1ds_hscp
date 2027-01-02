@@ -27,6 +27,8 @@ HTCONDOR_BASE_DIR="HTCONDOR"
 CMSSW_BASE_DIR="CMSSW"
 ### name of data storage base path "DATA" (wrt "../L1DS_HSCP")
 DATA_BASE_DIR="DATA"
+### name of the base path for the lists of output files "OUTPUT_LISTS" (wrt "../L1DS_HSCP")
+OUTPUT_LISTS_BASE_DIR="OUTPUT_LISTS"
 
 ### names of all processing steps, one per line (no spaces inside a name)
 PROCESSING_STEPS="""
