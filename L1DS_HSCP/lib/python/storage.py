@@ -73,3 +73,30 @@ def list_files(*, name, directory):
                 filepaths.append(entry)
     return sorted(filepaths)
 
+### return the path of something inside of the base directory (".../DATA/"), e.g. "REKBMTF_FRANCESCO" -> "l1ds_hscp/nils-v1/DATA/REKBMTF_FRANCESCO"
+# protection: stops with an error if the path could leave the base directory, or has unusual characters
+def inside_base_directory(*, name, subpath):
+    if not re.fullmatch(r"[\w./-]*", subpath) or ".." in subpath or subpath.startswith("/"):
+        console.error(f"path {subpath} is not valid, it has to be relative to {get(name=name).base_directory}")
+    return os.path.normpath(path.join(paths=[get(name=name).base_directory, subpath]))
+
+### print the content of a directory (only one level) to the terminal
+def print_directory(*, name, directory):
+    command = "ls -lh" if is_mounted(name=name) else "gfal-ls -l -H"
+    bash.run(command=f"{command} {full_path(name=name, directory=directory)}", verbose=0, live=True)
+
+### check if a file or directory exists
+def exists(*, name, directory):
+    target = full_path(name=name, directory=directory)
+    if is_mounted(name=name):
+        return os.path.exists(target)
+    returnvalue, _ = bash.run(command=f"gfal-stat {target}", verbose=0, always_print_when_retval_not_zero=False, crash_when_retval_not_zero=False)
+    return returnvalue == 0
+
+### move or rename a file or directory inside of the same storage, stops with an error if the target exists already
+def move(*, name, source, target):
+    if exists(name=name, directory=target):
+        console.error(f"{target} exists already in {name}, nothing is moved")
+    command = "mv" if is_mounted(name=name) else "gfal-rename"
+    bash.run(command=f"{command} {full_path(name=name, directory=source)} {full_path(name=name, directory=target)}", verbose=0)
+
