@@ -10,6 +10,7 @@ from lib.python import timestamp
 from lib.python import checks
 from lib.python import storage
 from lib.python import git
+from lib.python import output_list
 
 import lib.python.crab.objects as crab_objects
 
@@ -244,12 +245,59 @@ def get_status_of_task(*, task):
 def check_output_files(*, task, status):
     filepaths = storage.list_files(name=task.output_storage, directory=task.output_directory)
     matches = [re.search(r"/\d{4}/output_([\d-]+)\.root$", filepath) for filepath in filepaths]
-    jobs_with_file = {match.group(1) for match in matches if match}
+    jobs_with_file = {match.group(1): filepath for match, filepath in zip(matches, filepaths) if match}
     return crab_objects.OutputFiles(
         n_files=len(jobs_with_file),
+        good=[jobs_with_file[job] for job, state in status.job_states.items() if state == "finished" and job in jobs_with_file],
         missing=[job for job, state in status.job_states.items() if state == "finished" and job not in jobs_with_file],
         from_failed=[job for job, state in status.job_states.items() if state in ["failed", "rescheduled"] and job in jobs_with_file],
     )
+
+### find the reasons why the output of a task is not complete yet
+# returns: list of strings, empty = everything is there
+def _find_problems(*, status, output_files):
+    problems = []
+    main, tail = status.main_jobs, status.tail_jobs
+    if status.scheduler not in ["COMPLETED", "FAILED"]:
+        problems.append(f"the task is still running, status is {status.scheduler}")
+    if main.total() == 0:
+        problems.append("there are no main jobs")
+    n_main_open = main.total() - main.finished - main.rescheduled
+    if n_main_open > 0:
+        problems.append(f"{n_main_open} main jobs are not finished")
+    n_tail_open = tail.total() - tail.finished
+    if n_tail_open > 0:
+        problems.append(f"{n_tail_open} tail jobs are not finished")
+    if main.rescheduled > 0 and tail.total() == 0:
+        problems.append(f"there are no tail jobs for the {main.rescheduled} lost main jobs")
+    if len(output_files.missing) > 0:
+        problems.append(f"{len(output_files.missing)} finished jobs have no root file")
+    return problems
+
+### check if the output of a task is complete, and write the list of all good root files
+# allow_incomplete: if False, no list is written for a task which is not complete
+# returns: list of problems (empty = complete), number of files in the list, path of the list (empty = not written)
+def collect_output(*, task, allow_incomplete):
+    status = get_status_of_task(task=task)
+    output_files = check_output_files(task=task, status=status)
+    problems = _find_problems(status=status, output_files=output_files)
+    if len(problems) > 0 and not allow_incomplete:
+        return problems, 0, ""
+    filepath = output_list.save(output_list=output_list.OutputList(
+        processing_step=task.processing_step,
+        submission_name=task.submission_name,
+        data_type=task.data_type,
+        data_label=task.data_label,
+        runner="crab",
+        is_complete=(len(problems) == 0),
+        inputs=[task.input_das_name],
+        output_storage=task.output_storage,
+        output_directory=task.output_directory,
+        output_files=output_files.good,
+        git_commit=task.git_commit,
+        timestamp=timestamp.current_str(),
+    ))
+    return problems, len(output_files.good), filepath
 
 ### ask crab for the status of all given tasks, and print it as table with one line per task
 def print_status_table_of_tasks(*, tasks):

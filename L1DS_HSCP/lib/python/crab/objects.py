@@ -61,6 +61,7 @@ class TaskStatus:
 @dataclasses.dataclass(kw_only=True, frozen=True)
 class OutputFiles:
     n_files: int            # number of root files
+    good: list[str]         # paths of the root files of all finished jobs, relative to the output directory
     missing: list[str]      # finished jobs without a root file
     from_failed: list[str]  # failed or rescheduled jobs with a root file. [!] the same data can also be in the files of the tail jobs
 

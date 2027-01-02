@@ -4,7 +4,6 @@ from lib.python import file
 from lib.python import constants
 from lib.python import checks
 
-import os
 import dataclasses
 
 #######################################################
@@ -34,7 +33,7 @@ def filepath(*, processing_step, submission_name):
 # returns: path of the yaml file
 def save(*, output_list):
     target = filepath(processing_step=output_list.processing_step, submission_name=output_list.submission_name)
-    os.makedirs(path.dir_of_file(filepath=target), exist_ok=True)
+    path.create_directory(path=path.dir_of_file(filepath=target), exist_ok=True)
     file.write_yaml(filepath=target, data=dataclasses.asdict(output_list))
     return target
 
@@ -42,3 +41,10 @@ def save(*, output_list):
 # returns: OutputList
 def load(*, filepath):
     return OutputList(**file.load_yaml(filepath=filepath))
+
+### delete the output list of a submission, if there is one
+def delete(*, processing_step, submission_name):
+    target = filepath(processing_step=processing_step, submission_name=submission_name)
+    if path.is_file(filepath=target):
+        path.delete_file(filepath=target)
+

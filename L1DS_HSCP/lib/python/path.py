@@ -60,10 +60,19 @@ def dir_of_file(*, filepath):
     return os.path.dirname(expanded(path=filepath))
 
 ### create directory at given path (includes missing parent folders)
-def create_directory(*, path):
-    return os.makedirs(path)
+# exist_ok: if True, it is no error if the directory exists already
+def create_directory(*, path, exist_ok=False):
+    return os.makedirs(path, exist_ok=exist_ok)
 
 ### delete directory at given path, including everything inside
 def delete_directory(*, path):
     shutil.rmtree(exists_asdir(path=path))
 
+### check if there is a file at the given path, without stopping the script if not
+# returns: True or False
+def is_file(*, filepath):
+    return os.path.isfile(filepath)
+
+### delete file at given path
+def delete_file(*, filepath):
+    os.remove(exists_asfile(filepath=filepath))
