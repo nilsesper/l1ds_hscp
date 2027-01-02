@@ -31,5 +31,7 @@ config.JobType.numCores = 1
 # only run at sites that hold the data (no overflow to nearby T2s)
 config.Debug.extraJDL = ["My.CMS_ALLOW_OVERFLOW=False"]
 
-# storage problems at IFCA: 98% of the jobs could not open their input file (30 dec 2026, 2025E)
-config.Site.blacklist = ["T2_ES_IFCA"]
+# T2_ES_IFCA: 98% of the jobs could not open their input file (30 dec 2026, 2025E)
+# T2_US_Caltech: 70% of the jobs crashed while reading their input file over the network (1 jan 2027, 2025E)
+config.Site.blacklist = ["T2_ES_IFCA", "T2_US_Caltech"]
+
