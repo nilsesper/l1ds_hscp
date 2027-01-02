@@ -13,6 +13,7 @@ class TaskInput:
     input_das_name: str     # name of the dataset in das
     input_lumi_mask: str    # url or path of the lumi mask json
     input_run_range: str    # e.g. "395971-396121", empty string = all runs
+    output_storage: str     # name of the storage for the root files, as defined in constants.STORAGE, e.g. "EOS_NESPER"
 
 ### one crab task, exactly as it is stored in the task config file in the crab submission directory
 # has all entries of TaskInput, and additionally the info about the submission
@@ -21,6 +22,7 @@ class Task(TaskInput):
     processing_step: str    # e.g. "REKBMTF_FRANCESCO"
     submission_name: str    # name of the submission directory
     submission_path: str    # absolute path of the submission directory
+    output_directory: str   # directory of the root files, relative to the paths of the storage
     killed: bool = False    # True = killed with kill.py, the task is ignored from then on
 
 ### number of jobs in each state, as shown by "crab status --long"

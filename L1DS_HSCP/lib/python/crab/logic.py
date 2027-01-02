@@ -8,6 +8,7 @@ from lib.python import strings
 from lib.python import bash
 from lib.python import timestamp
 from lib.python import checks
+from lib.python import storage
 
 import lib.python.crab.objects as crab_objects
 
@@ -58,6 +59,9 @@ def select_tasks(*, tasks, task_inputs):
 def load_task_inputs(*, filepath):
     config = file.load_yaml(filepath=filepath)
     task_inputs = [crab_objects.TaskInput(**config["common"], **entry) for entry in config["tasks"]]
+    ### all storages must exist
+    for task_input in task_inputs:
+        storage.get(name=task_input.output_storage)
     ### the label identifies a task, therefore it must be unique
     labels = [task_input.data_label for task_input in task_inputs]
     if len(set(labels)) != len(labels):
@@ -113,20 +117,18 @@ def submit_task(*, task_input, processing_step, cmssw_template, crab_template):
     ###### define the new task
     submission_name = f"{task_input.data_type}_{task_input.data_label}_{timestamp.current_str()}"
     submission_path = path.join(paths=[base_path(processing_step=processing_step), submission_name])
+    output_directory = path.join(paths=[storage.get(name=task_input.output_storage).base_directory, processing_step, submission_name])
     task = crab_objects.Task(
         **dataclasses.asdict(task_input),
         processing_step=processing_step,
         submission_name=submission_name,
         submission_path=submission_path,
+        output_directory=output_directory,
     )
 
-    ###### create the submission directory, with a subdirectory for the output of crab
-    output_path = path.join(paths=[submission_path, "crab_output"])
-    path.create_directory(path=output_path)
-    ### crab needs /store/user/... instead of /eos/...
-    output_store_path = output_path
-    for eos_user_path in constants.CRAB.EOS_USER_PATHS:
-        output_store_path = output_store_path.replace(eos_user_path, constants.CRAB.STORE_USER_PATH)
+    ###### create the submission directory, and the directory for the output root files
+    path.create_directory(path=submission_path)
+    path.create_directory(path=output_path(task=task))
 
     ###### copy the config files, and fill the wildcards
     cmssw_config_filepath = path.join(paths=[submission_path, "cmssw_cfg.py"])
@@ -140,8 +142,8 @@ def submit_task(*, task_input, processing_step, cmssw_template, crab_template):
         "++++INPUT_DAS_NAME++++": task_input.input_das_name,
         "++++INPUT_LUMI_MASK++++": task_input.input_lumi_mask,
         "++++INPUT_RUN_RANGE++++": task_input.input_run_range,
-        "++++CRAB_OUTPUT_DIR++++": output_store_path,
-        "++++CRAB_STORAGE_SITE++++": constants.CRAB.STORAGE_SITE,
+        "++++CRAB_OUTPUT_DIR++++": storage.store_path(name=task.output_storage, directory=task.output_directory),
+        "++++CRAB_STORAGE_SITE++++": storage.get(name=task.output_storage).crab_site,
     })
 
     ###### submit to crab
@@ -234,11 +236,15 @@ def get_status_of_task(*, task):
         job_states=_find_job_states(output=output),
     )
 
+### return the directory of the output root files of a task on lxplus
+def output_path(*, task):
+    return storage.mounted_path(name=task.output_storage, directory=task.output_directory)
+
 ### find all output root files of a task, and compare them with the states of the jobs
-# crab stores them as crab_output/[dataset]/[task]/[time]/0000/output_[job].root, files of crashed jobs are in 0000/failed/ and are not counted
+# crab stores them in the output directory as [dataset]/[task]/[time]/0000/output_[job].root, files of crashed jobs are in 0000/failed/ and are not counted
 # returns: OutputFiles
 def check_output_files(*, task, status):
-    filepaths = glob.glob(path.join(paths=[task.submission_path, "crab_output", "*", "*", "*", "[0-9]*", "output_*.root"]))
+    filepaths = glob.glob(path.join(paths=[output_path(task=task), "*", "*", "*", "[0-9]*", "output_*.root"]))
     jobs_with_file = {re.search(r"output_(.+)\.root$", filepath).group(1) for filepath in filepaths}
     return crab_objects.OutputFiles(
         n_files=len(filepaths),

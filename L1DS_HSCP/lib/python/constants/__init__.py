@@ -5,3 +5,5 @@ from .conversion import CONVERSION
 
 from .crab import CRAB
 
+from .storage import STORAGE
+
