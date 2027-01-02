@@ -51,6 +51,16 @@ def delete_directory(*, name, directory):
     else:
         bash.run(command=f"gfal-rm -r {target}", verbose=0)
 
+### return the content of one directory (only one level), only for storages which are not mounted on lxplus
+# returns: list of (type, size in bytes, name), type = "d" for directories and "-" for files
+def _list_grid_directory(*, name, directory):
+    _, output = bash.run(command=f"gfal-ls -l {full_path(name=name, directory=directory)}", verbose=0)
+    output = strings.remove_colors(content=output)
+    ### one line of gfal-ls -l looks like this:
+    # drwxrwxrwx   0 0     0             0 Jul 15 17:55 test_analysis_hscp_l1
+    entries = re.findall(r"^([d-])\S+ +\d+ +\S+ +\S+ +(\d+) +\S+ +\S+ +\S+ +(\S+)", output, re.MULTILINE)
+    return [(entry_type, int(size), entry) for entry_type, size, entry in entries]
+
 ### return all files in a directory and in all its subdirectories
 # returns: list of paths relative to the directory, e.g. "L1ScoutingSelection/crab_.../261231_134024/0000/output_1.root"
 def list_files(*, name, directory):
@@ -61,11 +71,7 @@ def list_files(*, name, directory):
             for filename in filenames:
                 filepaths.append(os.path.relpath(path.join(paths=[subdirectory, filename]), target))
     else:
-        ### one line of gfal-ls -l looks like this, the first letter is d for directories and - for files:
-        # drwxrwxrwx   0 0     0             0 Jul 15 17:55 test_analysis_hscp_l1
-        _, output = bash.run(command=f"gfal-ls -l {target}", verbose=0)
-        output = strings.remove_colors(content=output)
-        for entry_type, entry in re.findall(r"^([d-])\S+ +\d+ +\S+ +\S+ +\d+ +\S+ +\S+ +\S+ +(\S+)", output, re.MULTILINE):
+        for entry_type, _, entry in _list_grid_directory(name=name, directory=directory):
             if entry_type == "d":
                 files_in_entry = list_files(name=name, directory=path.join(paths=[directory, entry]))
                 filepaths += [path.join(paths=[entry, filepath]) for filepath in files_in_entry]
@@ -99,4 +105,39 @@ def move(*, name, source, target):
         console.error(f"{target} exists already in {name}, nothing is moved")
     command = "mv" if is_mounted(name=name) else "gfal-rename"
     bash.run(command=f"{command} {full_path(name=name, directory=source)} {full_path(name=name, directory=target)}", verbose=0)
+
+### return the number of files and their total size in a directory and in all its subdirectories
+# returns: number of files, size in bytes
+def used_space(*, name, directory):
+    n_files, n_bytes = 0, 0
+    if is_mounted(name=name):
+        for subdirectory, _, filenames in os.walk(full_path(name=name, directory=directory)):
+            n_files += len(filenames)
+            n_bytes += sum(os.path.getsize(path.join(paths=[subdirectory, filename])) for filename in filenames)
+    else:
+        for entry_type, size, entry in _list_grid_directory(name=name, directory=directory):
+            if entry_type == "d":
+                n_files_entry, size = used_space(name=name, directory=path.join(paths=[directory, entry]))
+                n_files += n_files_entry
+            else:
+                n_files += 1
+            n_bytes += size
+    return n_files, n_bytes
+
+### print the quota of a storage, or only the used space if there is no command to ask for the quota
+def print_quota(*, name):
+    if get(name=name).quota_command != "":
+        bash.run(command=get(name=name).quota_command, verbose=0, live=True)
+        return
+    directory = get(name=name).base_directory
+    if not exists(name=name, directory=directory):
+        console.out2(f"{directory} does not exist yet")
+        return
+    n_files, n_bytes = used_space(name=name, directory=directory)
+    console.out2(f"quota not known, used in {directory}: {n_bytes / 1e9:.1f} GB in {n_files} files")
+
+### return the names of all defined storages
+def names():
+    return [name for name in vars(constants.STORAGE) if not name.startswith("_")]
+
 
