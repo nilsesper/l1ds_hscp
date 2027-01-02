@@ -5,7 +5,6 @@ from lib.python import path
 from lib.python import bash
 from lib.python import strings
 
-import os
 import re
 
 #######################################################
@@ -64,19 +63,15 @@ def _list_grid_directory(*, name, directory):
 ### return all files in a directory and in all its subdirectories
 # returns: list of paths relative to the directory, e.g. "L1ScoutingSelection/crab_.../261231_134024/0000/output_1.root"
 def list_files(*, name, directory):
-    target = full_path(name=name, directory=directory)
-    filepaths = []
     if is_mounted(name=name):
-        for subdirectory, _, filenames in os.walk(target):
-            for filename in filenames:
-                filepaths.append(os.path.relpath(path.join(paths=[subdirectory, filename]), target))
-    else:
-        for entry_type, _, entry in _list_grid_directory(name=name, directory=directory):
-            if entry_type == "d":
-                files_in_entry = list_files(name=name, directory=path.join(paths=[directory, entry]))
-                filepaths += [path.join(paths=[entry, filepath]) for filepath in files_in_entry]
-            else:
-                filepaths.append(entry)
+        return path.list_files(path=full_path(name=name, directory=directory))
+    filepaths = []
+    for entry_type, _, entry in _list_grid_directory(name=name, directory=directory):
+        if entry_type == "d":
+            files_in_entry = list_files(name=name, directory=path.join(paths=[directory, entry]))
+            filepaths += [path.join(paths=[entry, filepath]) for filepath in files_in_entry]
+        else:
+            filepaths.append(entry)
     return sorted(filepaths)
 
 ### return the path of something inside of the base directory (".../DATA/"), e.g. "REKBMTF_FRANCESCO" -> "l1ds_hscp/nils-v1/DATA/REKBMTF_FRANCESCO"
@@ -84,7 +79,7 @@ def list_files(*, name, directory):
 def inside_base_directory(*, name, subpath):
     if not re.fullmatch(r"[\w./-]*", subpath) or ".." in subpath or subpath.startswith("/"):
         console.error(f"path {subpath} is not valid, it has to be relative to {get(name=name).base_directory}")
-    return os.path.normpath(path.join(paths=[get(name=name).base_directory, subpath]))
+    return path.normalized(path=path.join(paths=[get(name=name).base_directory, subpath]))
 
 ### print the content of a directory (only one level) to the terminal
 def print_directory(*, name, directory):
@@ -95,7 +90,7 @@ def print_directory(*, name, directory):
 def exists(*, name, directory):
     target = full_path(name=name, directory=directory)
     if is_mounted(name=name):
-        return os.path.exists(target)
+        return path.exists(path=target)
     returnvalue, _ = bash.run(command=f"gfal-stat {target}", verbose=0, always_print_when_retval_not_zero=False, crash_when_retval_not_zero=False)
     return returnvalue == 0
 
@@ -111,9 +106,10 @@ def move(*, name, source, target):
 def used_space(*, name, directory):
     n_files, n_bytes = 0, 0
     if is_mounted(name=name):
-        for subdirectory, _, filenames in os.walk(full_path(name=name, directory=directory)):
-            n_files += len(filenames)
-            n_bytes += sum(os.path.getsize(path.join(paths=[subdirectory, filename])) for filename in filenames)
+        target = full_path(name=name, directory=directory)
+        for filepath in path.list_files(path=target):
+            n_files += 1
+            n_bytes += path.file_size(filepath=path.join(paths=[target, filepath]))
     else:
         for entry_type, size, entry in _list_grid_directory(name=name, directory=directory):
             if entry_type == "d":

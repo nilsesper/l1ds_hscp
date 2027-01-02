@@ -76,3 +76,27 @@ def is_file(*, filepath):
 ### delete file at given path
 def delete_file(*, filepath):
     os.remove(exists_asfile(filepath=filepath))
+
+### check if there is a file or a directory at the given path, without stopping the script if not
+# returns: True or False
+def exists(*, path):
+    return os.path.exists(path)
+
+### return the path without unnecessary parts, e.g. "DATA/STEP/." -> "DATA/STEP" (the path stays relative, in contrast to expanded)
+def normalized(*, path):
+    return os.path.normpath(path)
+
+### return all files in a directory and in all its subdirectories
+# returns: sorted list of paths relative to the directory, empty if the directory does not exist
+def list_files(*, path):
+    filepaths = []
+    for subdirectory, _, filenames in os.walk(path):
+        for filename in filenames:
+            filepaths.append(os.path.relpath(join(paths=[subdirectory, filename]), path))
+    return sorted(filepaths)
+
+### return the size of a file in bytes
+def file_size(*, filepath):
+    return os.path.getsize(exists_asfile(filepath=filepath))
+
+

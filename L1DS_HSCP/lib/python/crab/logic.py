@@ -365,6 +365,7 @@ def delete_tasks(*, tasks):
     for task in tasks:
         console.out(f"deleting {task.output_directory} in {task.output_storage}")
         storage.delete_directory(name=task.output_storage, directory=task.output_directory)
+        output_list.delete(processing_step=task.processing_step, submission_name=task.submission_name)
         console.out(f"deleting {task.submission_path}")
         path.delete_directory(path=task.submission_path)
 
